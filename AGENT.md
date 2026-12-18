@@ -114,7 +114,6 @@ Reuse the existing pure helpers instead of duplicating array queries in componen
 Documented from the current codebase so agents do not misread them or break assumptions unexpectedly:
 - **Unused file (`src/components/Header.jsx`):** Legacy header component not mounted by `AppRouter` or `AppHeadNavbar`.
 - **Auth forms (`src/components/user/LoginForm.jsx`, `SignUpForm.jsx`):** UI-only flows using `react-toastify` alerts with no backend or persistent user session.
-- **Sitemap domain (`public/sitemap.xml`):** Uses `https://bikebook.example.com` as placeholder base URL until a production domain is configured.
 - **CSS / filename typos:** `src/components/TopSelingBikes.jsx` (single `l`), `Stant_Alarm` key in `bikes_data.js` / `BikeComDetails.jsx`.
 - **Tests:** `src/App.test.js` still contains the default CRA `"learn react"` test.
 

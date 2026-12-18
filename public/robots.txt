@@ -2,4 +2,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: /sitemap.xml
+Sitemap: https://bikebook.vercel.app/sitemap.xml
