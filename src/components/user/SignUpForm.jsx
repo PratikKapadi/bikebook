@@ -1,14 +1,5 @@
-import {
-	Form,
-	FormGroup,
-	FormLabel,
-	FormControl,
-	Container,
-	Button,
-	FormText,
-} from "react-bootstrap";
-import React from "react";
-import { useState } from "react";
+import React, { useState } from "react";
+import { FaEnvelope, FaEye, FaEyeSlash, FaLock, FaUser } from "react-icons/fa";
 import { toast } from "react-toastify";
 
 const SignUpForm = ({ existingUser }) => {
@@ -18,91 +9,156 @@ const SignUpForm = ({ existingUser }) => {
 		password: "",
 		confirmPassword: "",
 	});
+	const [showPassword, setShowPassword] = useState(false);
 
-	//event handler to handle sign up from submit evnt
+	const passwordsMismatch =
+		user.confirmPassword.length > 0 && user.password !== user.confirmPassword;
+
 	const submitForm = (e) => {
 		e.preventDefault();
-		toast.success("congrats you have successfully register!", {
+		if (user.password !== user.confirmPassword) {
+			toast.error("Confirm password does not match.", { theme: "dark" });
+			return;
+		}
+		toast.success("Congrats! You have successfully registered.", {
 			theme: "dark",
 			onClose: () => {
 				existingUser();
 			},
-			autoClose: 3000,
+			autoClose: 2000,
 		});
 	};
 
 	return (
-		<Container className="border border-secondary p-3 mt-3 rounded shadow-lg col-12 col-lg-3 col-sm-9">
-			<h2 className="text-center fw-bold fs-2">Sign up to Bikebook</h2>
+		<div>
+			<h3 className="fw-bold mb-1">Create Account</h3>
+			<p className="text-muted small mb-4">
+				Join BikeBook to shortlist bikes and calculate custom EMIs.
+			</p>
 
-			<Form onSubmit={submitForm}>
-				<p>
-					Already have an account?
-					<button className="btn btn-link fw-bolder" onClick={existingUser}>
-						Log in
-					</button>
-				</p>
+			<form onSubmit={submitForm}>
+				<div className="mb-3">
+					<label className="form-label fw-semibold" htmlFor="signup-name">
+						Full Name
+					</label>
+					<div className="input-group">
+						<span className="input-group-text bg-light">
+							<FaUser className="text-muted" />
+						</span>
+						<input
+							id="signup-name"
+							type="text"
+							className="form-control"
+							placeholder="Enter your full name"
+							value={user.username}
+							onChange={(e) => setUser({ ...user, username: e.target.value })}
+							required
+						/>
+					</div>
+				</div>
 
-				<FormGroup className="mb-3">
-					<FormLabel>Full Name</FormLabel>
-					<FormControl
-						className="border border-secondary"
-						value={user.username}
-						onChange={(e) => setUser({ ...user, username: e.target.value })}
-						required
-					/>
-				</FormGroup>
+				<div className="mb-3">
+					<label className="form-label fw-semibold" htmlFor="signup-email">
+						Email Address
+					</label>
+					<div className="input-group">
+						<span className="input-group-text bg-light">
+							<FaEnvelope className="text-muted" />
+						</span>
+						<input
+							id="signup-email"
+							type="email"
+							className="form-control"
+							placeholder="you@example.com"
+							value={user.EmailAddress}
+							onChange={(e) =>
+								setUser({ ...user, EmailAddress: e.target.value })
+							}
+							required
+						/>
+					</div>
+				</div>
 
-				<FormGroup className="mb-3">
-					<FormLabel>Email address</FormLabel>
-					<FormControl
-						className="border border-secondary"
-						value={user.Emailaddress}
-						onChange={(e) => setUser({ ...user, EmailAddress: e.target.value })}
-						required
-					/>
-				</FormGroup>
+				<div className="mb-3">
+					<label className="form-label fw-semibold" htmlFor="signup-password">
+						New Password
+					</label>
+					<div className="input-group">
+						<span className="input-group-text bg-light">
+							<FaLock className="text-muted" />
+						</span>
+						<input
+							id="signup-password"
+							type={showPassword ? "text" : "password"}
+							className="form-control"
+							placeholder="Create strong password"
+							value={user.password}
+							onChange={(e) => setUser({ ...user, password: e.target.value })}
+							required
+							pattern="(?=.*[0-9])(?=.*[a-z])(?=.*[A-Z])(?=.*[!@#$%^&]).{8,20}"
+						/>
+						<button
+							type="button"
+							className="btn btn-outline-secondary"
+							onClick={() => setShowPassword((prev) => !prev)}
+							aria-label={showPassword ? "Hide password" : "Show password"}
+						>
+							{showPassword ? <FaEyeSlash /> : <FaEye />}
+						</button>
+					</div>
+					<div className="form-text">
+						8–20 chars with uppercase, lowercase, digit, and symbol (!@#$%^&amp;).
+					</div>
+				</div>
 
-				<FormGroup className="mb-3">
-					<FormLabel>New password</FormLabel>
-					<FormControl
-						className="border border-secondary"
-						value={user.password}
-						onChange={(e) => setUser({ ...user, password: e.target.value })}
-						required
-						pattern="(?=.*[0-9])(?=.*[a-z])(?=.*[A-Z])(?=.*[!@#$%^&]).{8,20}"
-					/>
-					<FormText>
-						Password must be 8 characters, At least one uppercase, one
-						lowercase, one digit, and one symbol.
-					</FormText>
-				</FormGroup>
+				<div className="mb-3">
+					<label className="form-label fw-semibold" htmlFor="signup-confirm">
+						Confirm Password
+					</label>
+					<div className="input-group">
+						<span className="input-group-text bg-light">
+							<FaLock className="text-muted" />
+						</span>
+						<input
+							id="signup-confirm"
+							type={showPassword ? "text" : "password"}
+							className={`form-control ${passwordsMismatch ? "is-invalid" : ""}`}
+							placeholder="Re-enter your password"
+							value={user.confirmPassword}
+							onChange={(e) =>
+								setUser({ ...user, confirmPassword: e.target.value })
+							}
+							required
+						/>
+					</div>
+					{passwordsMismatch && (
+						<div className="text-danger small mt-1">
+							Confirm password does not match.
+						</div>
+					)}
+				</div>
 
-				<FormGroup className="mb-3 ">
-					<FormLabel>Confirm New Password</FormLabel>
-					<FormControl
-						className="border border-secondary"
-						value={user.confirmPassword}
-						onChange={(e) =>
-							setUser({ ...user, confirmPassword: e.target.value })
-						}
-						required
-					/>
-				</FormGroup>
-
-				<Container className="text-center">
-					<Button
-						className="me-3 w-75 bg-black text-Light border border-secondary fs-5 fw-bold"
+				<div className="d-grid mt-4">
+					<button
+						className="btn btn-danger btn-lg rounded-5 fw-bold"
 						type="submit"
 					>
 						Sign Up
-					</Button>
-				</Container>
-			</Form>
-			{user.password !== user.confirmPassword && (
-				<p style={{ color: "red" }}>Confirm password is not matched</p>
-			)}
-		</Container>
+					</button>
+				</div>
+			</form>
+
+			<p className="text-center text-muted small mt-4 mb-0">
+				Already have an account?{" "}
+				<button
+					type="button"
+					className="btn btn-link p-0 fw-bold text-danger text-decoration-none"
+					onClick={existingUser}
+				>
+					Log in
+				</button>
+			</p>
+		</div>
 	);
 };
 

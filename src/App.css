@@ -36,3 +36,18 @@
     transform: rotate(360deg);
   }
 }
+
+.bikebook-card {
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.bikebook-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 0.75rem 1.5rem rgba(0, 0, 0, 0.12) !important;
+}
+
+.bikebook-card-img {
+  height: 195px;
+  object-fit: contain;
+}
+

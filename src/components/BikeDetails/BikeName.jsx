@@ -6,34 +6,28 @@ import { wishlistBike } from "../../models/bikes";
 import { TiHeartOutline, TiHeartFullOutline } from "react-icons/ti";
 
 const BikeName = ({ bike }) => {
-
   const { wishlist, addToWishlist, removeFromWishlist } =
     useContext(WishlistContext);
 
-  const wishlistAddedBike = wishlistBike(wishlist, bike.model) || {};
+  const isInWishlist = Boolean(wishlistBike(wishlist, bike.model));
   const navigate = useNavigate();
+  const [isExpand, setIsExpand] = useState(false);
+
   const handlePrice = () => {
     navigate(`/OnRoadPrice/${bike.model}`);
   };
 
-  const [isExpand, setIsExpand] = useState(false);
-  const [like, setLike] = useState(Object.keys(wishlistAddedBike).length === 0);
-
   const toggleDescription = () => {
-    setIsExpand(!isExpand);
+    setIsExpand((prev) => !prev);
   };
 
   const likeBtn = () => {
-    if (like) {
-      setLike(false);
+    if (!isInWishlist) {
       addToWishlist(bike);
-      toast.success("Add To Wishlist", { theme: "dark" });
+      toast.success("Added to Wishlist", { theme: "dark" });
     } else {
-      setLike(true);
       removeFromWishlist(bike);
-      toast.success("Remove From wishlist", {
-        theme: "dark",
-      });
+      toast.success("Removed from Wishlist", { theme: "dark" });
     }
   };
 
@@ -46,28 +40,31 @@ const BikeName = ({ bike }) => {
           className="rounded-3 img-fluid"
           style={{ height: "100%" }}
         />
-        <div
-          className="position-absolute"
-          style={{ top: "10px", right: "10px" }}
+        <button
+          type="button"
+          className="btn btn-light rounded-circle shadow-sm position-absolute d-flex align-items-center justify-content-center p-1"
+          style={{ top: "10px", right: "10px", width: "42px", height: "42px" }}
           onClick={likeBtn}
+          aria-label={isInWishlist ? "Remove from wishlist" : "Add to wishlist"}
         >
-          {Object.keys(wishlistAddedBike).length === 0 ? (
-            <TiHeartOutline size={30} style={{ color: "#D3D3D3" }} />
+          {isInWishlist ? (
+            <TiHeartFullOutline size={28} style={{ color: "red" }} />
           ) : (
-            <TiHeartFullOutline size={30} style={{ color: "red" }} />
+            <TiHeartOutline size={28} style={{ color: "#6c757d" }} />
           )}
-        </div>
+        </button>
       </div>
       <div className="d-flex flex-column h-100 gap-1 my-auto w-100">
-        <h2>
+        <h1 className="h2 fw-bold">
           {bike.brand} {bike.model}
-        </h2>
+        </h1>
         <p className="text-muted text-justify ">
           {isExpand
             ? bike.description
             : `${bike.description.substring(0, 200)}...`}{" "}
           <span
             className="link-primary link-opacity-50"
+            style={{ cursor: "pointer" }}
             onClick={toggleDescription}
           >
             {!isExpand ? "Show More" : "Show Less"}
@@ -76,9 +73,29 @@ const BikeName = ({ bike }) => {
 
         <h2>{bike.price}.00</h2>
         <p>*Ex-showroom price</p>
-        <button className="w-50 btn btn-danger" onClick={handlePrice}>
-          Get on Road Price
-        </button>
+        <div className="d-flex flex-wrap gap-2">
+          <button className="btn btn-danger" onClick={handlePrice}>
+            Get on Road Price
+          </button>
+          <button
+            className="btn btn-outline-dark"
+            onClick={() => navigate(`/emi-calculator/${bike.model}`)}
+          >
+            Calculate EMI
+          </button>
+          <button
+            className="btn btn-outline-secondary"
+            onClick={() =>
+              navigate(
+                `/compare/${encodeURIComponent(bike.model)}/${encodeURIComponent(
+                  bike.model === "Hunter 350" ? "Classic 350" : "Hunter 350"
+                )}`
+              )
+            }
+          >
+            Compare
+          </button>
+        </div>
       </div>
     </div>
   );

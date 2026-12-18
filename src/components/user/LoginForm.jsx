@@ -1,7 +1,6 @@
-import { Button } from "react-bootstrap";
-import "bootstrap/dist/css/bootstrap.min.css";
-import { useState } from "react";
+import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
+import { FaEye, FaEyeSlash, FaLock, FaUser } from "react-icons/fa";
 import { toast } from "react-toastify";
 
 const LoginForm = ({ newUser }) => {
@@ -9,75 +8,98 @@ const LoginForm = ({ newUser }) => {
 		username: "",
 		password: "",
 	});
+	const [showPassword, setShowPassword] = useState(false);
 	const navigate = useNavigate();
-	//event  handler to handle  username change event
-	const handleUsernameChange = (e) => {
-		setUser({ ...user, username: e.target.value });
-	};
-	//event handler to handle password change event
-	const handlePasswordChange = (e) =>
-		setUser({ ...user, password: e.target.value });
 
-	//event handler to handle from submit event
 	const handleSubmit = (e) => {
 		e.preventDefault();
-		toast.success("Login Form is Submitted", {
+		toast.success("Welcome back! Login successful.", {
 			theme: "dark",
 			onClose: () => {
 				navigate(`/`);
 			},
-			autoClose: 3000,
+			autoClose: 2000,
 		});
 	};
 
 	return (
-		<div className="container border border-secondary p-3 mt-3 rounded shadow-lg col-12 col-lg-3 col-sm-9 ">
-			<h3 className="text-center fw-bolder ">Login to Bikebook</h3>
-			<p className="mt-3 ">
-				New user?
-				<button className="btn btn-link fw-bolder" onClick={newUser}>
-					Sign up
-				</button>
+		<div>
+			<h3 className="fw-bold mb-1">Welcome Back</h3>
+			<p className="text-muted small mb-4">
+				Sign in to access your BikeBook wishlist and comparisons.
 			</p>
+
 			<form onSubmit={handleSubmit}>
 				<div className="mb-3">
-					<label className="form-label" htmlFor="un">
-						Username
+					<label className="form-label fw-semibold" htmlFor="login-username">
+						Username or Email
 					</label>
-					<input
-						className="form-control  border-secondary"
-						id="un"
-						type="text"
-						placeholder="ENTER USERNAME"
-						value={user.username}
-						onChange={handleUsernameChange}
-						required
-					/>
+					<div className="input-group">
+						<span className="input-group-text bg-light">
+							<FaUser className="text-muted" />
+						</span>
+						<input
+							className="form-control"
+							id="login-username"
+							type="text"
+							placeholder="Enter your username or email"
+							value={user.username}
+							onChange={(e) => setUser({ ...user, username: e.target.value })}
+							required
+						/>
+					</div>
 				</div>
+
 				<div className="mb-3">
-					<label className="form-label" htmlFor="pw">
+					<label className="form-label fw-semibold" htmlFor="login-password">
 						Password
 					</label>
-					<input
-						className="form-control  border-secondary"
-						type="Password"
-						id="pw"
-						placeholder="ENTER PASSWORD"
-						value={user.password}
-						onChange={handlePasswordChange}
-						required
-					/>
+					<div className="input-group">
+						<span className="input-group-text bg-light">
+							<FaLock className="text-muted" />
+						</span>
+						<input
+							className="form-control"
+							id="login-password"
+							type={showPassword ? "text" : "password"}
+							placeholder="Enter your password"
+							value={user.password}
+							onChange={(e) => setUser({ ...user, password: e.target.value })}
+							required
+						/>
+						<button
+							type="button"
+							className="btn btn-outline-secondary"
+							onClick={() => setShowPassword((prev) => !prev)}
+							aria-label={showPassword ? "Hide password" : "Show password"}
+						>
+							{showPassword ? <FaEyeSlash /> : <FaEye />}
+						</button>
+					</div>
 				</div>
-				<div className="text-center">
-					<Button
-						className="me-3 w-75 bg-black text-Light border border-secondary fs-5 fw-bold"
+
+				<div className="d-grid mt-4">
+					<button
+						className="btn btn-danger btn-lg rounded-5 fw-bold"
 						type="submit"
 					>
 						Log In
-					</Button>
+					</button>
 				</div>
 			</form>
+
+			<p className="text-center text-muted small mt-4 mb-0">
+				New to BikeBook?{" "}
+				<button
+					type="button"
+					className="btn btn-link p-0 fw-bold text-danger text-decoration-none"
+					onClick={newUser}
+				>
+					Create an account
+				</button>
+			</p>
 		</div>
 	);
 };
+
 export default LoginForm;

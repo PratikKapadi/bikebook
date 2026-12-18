@@ -42,6 +42,21 @@ const MainNavbar = () => {
                 Yamaha FZS-FI V3
               </Link>
             </li>
+            <li>
+              <Link className="dropdown-item" to="/bike/R 1300 GS">
+                BMW R 1300 GS
+              </Link>
+            </li>
+            <li>
+              <Link className="dropdown-item" to="/bike/Continental GT 650">
+                Royal Enfield Continental GT 650
+              </Link>
+            </li>
+            <li>
+              <Link className="dropdown-item" to="/bike/CB350RS">
+                Honda CB350RS
+              </Link>
+            </li>
           </ul>
         </li>
         <li className="nav-item dropdown ms-3">
@@ -78,6 +93,26 @@ const MainNavbar = () => {
                 Yamaha Fascino 125 Fi Hybrid
               </Link>
             </li>
+            <li>
+              <Link className="dropdown-item" to="/bike/Access 125">
+                Suzuki Access 125
+              </Link>
+            </li>
+            <li>
+              <Link className="dropdown-item" to="/bike/SXL 125">
+                Vespa SXL 125
+              </Link>
+            </li>
+            <li>
+              <Link className="dropdown-item" to="/bike/NMAX 155">
+                Yamaha NMAX 155
+              </Link>
+            </li>
+            <li>
+              <Link className="dropdown-item" to="/bike/Aerox 155">
+                Yamaha Aerox 155
+              </Link>
+            </li>
           </ul>
         </li>
         <li className="nav-item dropdown ms-3">
@@ -90,13 +125,21 @@ const MainNavbar = () => {
           </p>
           <ul className="dropdown-menu">
             <li>
-              <Link className="dropdown-item" to="/bike/S1 Pro">
-                Ola S1 Pro
+              <h6 className="dropdown-header">Electric Bikes</h6>
+            </li>
+            <li>
+              <Link className="dropdown-item" to="/bike/F77 Mach 2">
+                Ultraviolette F77 Mach 2
               </Link>
             </li>
             <li>
-              <Link className="dropdown-item" to="/bike/S1 X">
-                Ola S1 X
+              <Link className="dropdown-item" to="/bike/RV400">
+                Revolt RV400
+              </Link>
+            </li>
+            <li>
+              <Link className="dropdown-item" to="/bike/S2 Del Mar">
+                LiveWire S2 Del Mar
               </Link>
             </li>
             <li>
@@ -110,8 +153,29 @@ const MainNavbar = () => {
               </Link>
             </li>
             <li>
+              <hr className="dropdown-divider" />
+            </li>
+            <li>
+              <h6 className="dropdown-header">Electric Scooters</h6>
+            </li>
+            <li>
+              <Link className="dropdown-item" to="/bike/iQube">
+                TVS iQube
+              </Link>
+            </li>
+            <li>
               <Link className="dropdown-item" to="/bike/Chetak">
                 Bajaj Chetak
+              </Link>
+            </li>
+            <li>
+              <Link className="dropdown-item" to="/bike/S1 Pro">
+                Ola S1 Pro
+              </Link>
+            </li>
+            <li>
+              <Link className="dropdown-item" to="/bike/S1 X">
+                Ola S1 X
               </Link>
             </li>
           </ul>
@@ -125,6 +189,14 @@ const MainNavbar = () => {
             Bike Comparison
           </p>
           <ul className="dropdown-menu">
+            <li>
+              <Link className="dropdown-item fw-semibold text-danger" to="/compare">
+                Compare Any Two Bikes
+              </Link>
+            </li>
+            <li>
+              <hr className="dropdown-divider" />
+            </li>
             <li>
               <Link
                 className="dropdown-item"
@@ -173,10 +245,26 @@ const MainNavbar = () => {
         </li>
         <li className="nav-item ms-3 ">
           <Link
-            className="text-secondary-emLinkhasis nav-link"
+            className="text-secondary-emphasis nav-link"
+            to={"/brand"}
+          >
+            Brands
+          </Link>
+        </li>
+        <li className="nav-item ms-3 ">
+          <Link
+            className="text-secondary-emphasis nav-link"
             to={"/ourchoices"}
           >
             Our Choices
+          </Link>
+        </li>
+        <li className="nav-item ms-3 ">
+          <Link
+            className="text-secondary-emphasis nav-link"
+            to={"/emi-calculator"}
+          >
+            EMI Calculator
           </Link>
         </li>
       </ul>

@@ -35,7 +35,7 @@ const Footer = () => {
         {/* Copyright Section */}
         <p className="mb-0">
           Copyright &copy; 2024 All rights reserved | 
-          <a href="#visitor-agreement" className="text-light mx-2">Visitor Agreement</a> & 
+          <Link to='/visitor-agreement' className="text-light mx-2">Visitor Agreement</Link> &amp; 
           <Link to='/privacy' className="text-light mx-2">Privacy Policy</Link>
         </p>
       </div>

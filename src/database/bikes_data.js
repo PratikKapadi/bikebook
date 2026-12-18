@@ -1611,7 +1611,7 @@ const bikes = [
         brand: "Hero",
         type: "Motorcycle",
         year: 2023,
-        imageURL: "/asset/images/Bike/hero_mavrick_440.png",
+        imageURL: "/asset/images/Bike/hero_marvik_440.png",
         description: "The Hero Mavrick 440 is available in three variants: Base, Mid and Top. The base variant is available in a single colour scheme called Arctic White and gets spoke wheels with tubed tyres. The Mid variant is available in two colour schemes: Fearless Red and Celestial Blue while the Top variant gets two colour options called Phantom Black and Enigma Black. The Mid and Top variants get alloy wheels with tubeless tyres. ",
         specifications: {
             Engine: "440cc",
@@ -2915,6 +2915,951 @@ const bikes = [
                     name: "Emily Davis",
                     rating: 4.2,
                     comment: "Very reliable bike. Perfect for both city commuting and long weekend rides."
+                }
+            ]
+        }
+    },
+    {
+        model: "Meteor 350",
+        price: "₹2,05,900",
+        brand: "Royal Enfield",
+        type: "Cruiser",
+        year: 2024,
+        imageURL: "/asset/images/Bike/royal_enfield_meteor_350.jpg",
+        description: "The Royal Enfield Meteor 350 is a refined highway cruiser powered by the J-series 349cc engine, offering relaxed ergonomics, tripper navigation support, and smooth torque delivery for effortless touring.",
+        specifications: {
+            Engine: "349cc",
+            Max_Torque: "27Nm @ 4000rpm",
+            Kerb_Weight: "191kg",
+            Fuel_Tank_Capacity: "15L",
+            Body_Type: "Cruiser",
+            ABS: "Dual Channel",
+            Tripmeter: "Digital",
+            Clutch: "Wet Multiplate",
+            Overall_Length: "2140mm",
+            Max_Power: "20.2bhp",
+            Mileage: "35 kmpl",
+            Brake_Type: "Disc",
+            Transmission: "5-speed",
+            no_of_Cylinders: 1,
+            LED_light: "Yes",
+            Speedometer: "Semi-Digital",
+            Fuel_Type: "Petrol",
+            Seat_Height: "765mm"
+        },
+        features: {
+            Touch_Screen_Display: "No",
+            Odometer: "Digital",
+            Fuel_Gauge: "Yes",
+            Stant_Alarm: "Yes",
+            Battery: "12V, 8Ah",
+            Anti_Theft_Alarm: "No",
+            Automatic_headlight_on: "Yes",
+            GPS_Navigation: "Yes",
+            Pillion_Seat: "Yes",
+            Instrument_Console: "Semi-Digital",
+            Hazard_Warning_Indicator: "Yes",
+            Low_Battery_Indicator: "Yes",
+            Call_SMS_Alerts: "Yes",
+            Low_Fuel_Indicator: "Yes",
+            Mobile_Phone_Connectivity: "Yes",
+            Passenger_Footrest: "Yes",
+            USB_Charging_Port: "Yes",
+            Low_Oil_Indicator: "Yes"
+        },
+        customer_review: {
+            reviews: [
+                {
+                    name: "Rohan Mehta",
+                    rating: 4.7,
+                    comment: "Super comfortable seating posture for long highway rides with minimal vibrations."
+                },
+                {
+                    name: "Ananya Kulkarni",
+                    rating: 4.5,
+                    comment: "Smooth gearbox and planted stability even at cruising speeds."
+                }
+            ]
+        }
+    },
+    {
+        model: "Avenger 220 Cruise",
+        price: "₹1,45,100",
+        brand: "Bajaj",
+        type: "Cruiser",
+        year: 2024,
+        imageURL: "/asset/images/bikes/Avenger_220.webp",
+        description: "The Bajaj Avenger 220 Cruise delivers classic low-slung cruiser styling with a tall windscreen, cushioned backrest, and a proven 220cc oil-cooled engine tuned for relaxed city and highway cruising.",
+        specifications: {
+            Engine: "220cc",
+            Max_Torque: "17.55Nm @ 7000rpm",
+            Kerb_Weight: "163kg",
+            Fuel_Tank_Capacity: "13L",
+            Body_Type: "Cruiser",
+            ABS: "Single Channel",
+            Tripmeter: "Digital",
+            Clutch: "Wet Multiplate",
+            Overall_Length: "2210mm",
+            Max_Power: "18.76bhp",
+            Mileage: "40 kmpl",
+            Brake_Type: "Disc / Drum",
+            Transmission: "5-speed",
+            no_of_Cylinders: 1,
+            LED_light: "Yes",
+            Speedometer: "Digital",
+            Fuel_Type: "Petrol",
+            Seat_Height: "737mm"
+        },
+        features: {
+            Touch_Screen_Display: "No",
+            Odometer: "Digital",
+            Fuel_Gauge: "Yes",
+            Stant_Alarm: "No",
+            Battery: "12V, 9Ah",
+            Anti_Theft_Alarm: "No",
+            Automatic_headlight_on: "Yes",
+            GPS_Navigation: "No",
+            Pillion_Seat: "Yes",
+            Instrument_Console: "Digital",
+            Hazard_Warning_Indicator: "No",
+            Low_Battery_Indicator: "Yes",
+            Call_SMS_Alerts: "No",
+            Low_Fuel_Indicator: "Yes",
+            Mobile_Phone_Connectivity: "No",
+            Passenger_Footrest: "Yes",
+            USB_Charging_Port: "No",
+            Low_Oil_Indicator: "Yes"
+        },
+        customer_review: {
+            reviews: [
+                {
+                    name: "Vikram Joshi",
+                    rating: 4.4,
+                    comment: "Very accessible seat height and effortless cruiser feel for daily commutes."
+                },
+                {
+                    name: "Sneha Patil",
+                    rating: 4.2,
+                    comment: "Comfortable pillion backrest and reliable engine performance."
+                }
+            ]
+        }
+    },
+    {
+        model: "Karizma XMR 210",
+        price: "₹1,79,900",
+        brand: "Hero",
+        type: "Sportbike",
+        year: 2024,
+        imageURL: "/asset/images/Bike/hero_karizma_xmr_210.jpg",
+        description: "The Hero Karizma XMR 210 revives an iconic nameplate with a modern 210cc liquid-cooled DOHC engine, 6-speed gearbox, adjustable windscreen, and sharp aerodynamic fairing built for spirited sport touring.",
+        specifications: {
+            Engine: "210cc",
+            Max_Torque: "20.4Nm @ 7250rpm",
+            Kerb_Weight: "163.5kg",
+            Fuel_Tank_Capacity: "11L",
+            Body_Type: "Sport",
+            ABS: "Dual Channel",
+            Tripmeter: "Digital",
+            Clutch: "Assist & Slipper",
+            Overall_Length: "2068mm",
+            Max_Power: "25.15bhp",
+            Mileage: "35 kmpl",
+            Brake_Type: "Disc",
+            Transmission: "6-speed",
+            no_of_Cylinders: 1,
+            LED_light: "Yes",
+            Speedometer: "Digital",
+            Fuel_Type: "Petrol",
+            Seat_Height: "810mm"
+        },
+        features: {
+            Touch_Screen_Display: "No",
+            Odometer: "Digital",
+            Fuel_Gauge: "Yes",
+            Stant_Alarm: "Yes",
+            Battery: "12V, 6Ah",
+            Anti_Theft_Alarm: "No",
+            Automatic_headlight_on: "Yes",
+            GPS_Navigation: "Yes",
+            Pillion_Seat: "Yes",
+            Instrument_Console: "Fully Digital",
+            Hazard_Warning_Indicator: "Yes",
+            Low_Battery_Indicator: "Yes",
+            Call_SMS_Alerts: "Yes",
+            Low_Fuel_Indicator: "Yes",
+            Mobile_Phone_Connectivity: "Yes",
+            Passenger_Footrest: "Yes",
+            USB_Charging_Port: "Yes",
+            Low_Oil_Indicator: "Yes"
+        },
+        customer_review: {
+            reviews: [
+                {
+                    name: "Karan Sharma",
+                    rating: 4.6,
+                    comment: "Punchy top-end performance and great high-speed stability."
+                },
+                {
+                    name: "Deepak Verma",
+                    rating: 4.3,
+                    comment: "Feature-rich console with turn-by-turn navigation and comfortable clip-ons."
+                }
+            ]
+        }
+    },
+    {
+        model: "Aerox 155",
+        price: "₹1,47,600",
+        brand: "Yamaha",
+        type: "Scooter",
+        year: 2024,
+        imageURL: "/asset/images/Bike/yamaha_aerox_155.jpg",
+        description: "The Yamaha Aerox 155 is a maxi-sport scooter powered by the R15-derived 155cc liquid-cooled VVA engine, combining motorcycle-grade acceleration and 14-inch wheels with everyday scooter convenience.",
+        specifications: {
+            Engine: "155cc",
+            Max_Torque: "13.9Nm @ 6500rpm",
+            Kerb_Weight: "126kg",
+            Fuel_Tank_Capacity: "5.5L",
+            Body_Type: "Maxi-Scooter",
+            ABS: "Single Channel",
+            Tripmeter: "Digital",
+            Clutch: "Automatic (CVT)",
+            Overall_Length: "1980mm",
+            Max_Power: "14.75bhp",
+            Mileage: "40 kmpl",
+            Brake_Type: "Disc / Drum",
+            Transmission: "CVT Automatic",
+            no_of_Cylinders: 1,
+            LED_light: "Yes",
+            Speedometer: "Digital",
+            Fuel_Type: "Petrol",
+            Seat_Height: "790mm"
+        },
+        features: {
+            Touch_Screen_Display: "No",
+            Odometer: "Digital",
+            Fuel_Gauge: "Yes",
+            Stant_Alarm: "Yes",
+            Battery: "12V, 5Ah",
+            Anti_Theft_Alarm: "No",
+            Automatic_headlight_on: "Yes",
+            GPS_Navigation: "No",
+            Pillion_Seat: "Yes",
+            Instrument_Console: "Digital LCD",
+            Hazard_Warning_Indicator: "Yes",
+            Low_Battery_Indicator: "Yes",
+            Call_SMS_Alerts: "Yes",
+            Low_Fuel_Indicator: "Yes",
+            Mobile_Phone_Connectivity: "Yes",
+            Passenger_Footrest: "Yes",
+            USB_Charging_Port: "Yes",
+            Low_Oil_Indicator: "Yes"
+        },
+        customer_review: {
+            reviews: [
+                {
+                    name: "Siddharth Rao",
+                    rating: 4.8,
+                    comment: "Unmatched acceleration for a scooter and feels rock solid around corners."
+                },
+                {
+                    name: "Neha Nair",
+                    rating: 4.4,
+                    comment: "Underseat storage is huge and the traction control adds confidence."
+                }
+            ]
+        }
+    },
+    {
+        model: "X440",
+        price: "₹2,39,500",
+        brand: "Harley-Davidson",
+        type: "Cruiser",
+        year: 2024,
+        imageURL: "/asset/images/bikes/Harley_440X.webp",
+        description: "The Harley-Davidson X440 blends muscular American roadster styling with a torquey 440cc air-oil-cooled single-cylinder engine, USD front forks, and connected TFT instrumentation.",
+        specifications: {
+            Engine: "440cc",
+            Max_Torque: "38Nm @ 4000rpm",
+            Kerb_Weight: "190.5kg",
+            Fuel_Tank_Capacity: "13.5L",
+            Body_Type: "Roadster",
+            ABS: "Dual Channel",
+            Tripmeter: "Digital",
+            Clutch: "Assist & Slipper",
+            Overall_Length: "2168mm",
+            Max_Power: "27bhp",
+            Mileage: "35 kmpl",
+            Brake_Type: "Disc",
+            Transmission: "6-speed",
+            no_of_Cylinders: 1,
+            LED_light: "Yes",
+            Speedometer: "Digital TFT",
+            Fuel_Type: "Petrol",
+            Seat_Height: "805mm"
+        },
+        features: {
+            Touch_Screen_Display: "No",
+            Odometer: "Digital",
+            Fuel_Gauge: "Yes",
+            Stant_Alarm: "Yes",
+            Battery: "12V, 8Ah",
+            Anti_Theft_Alarm: "Yes",
+            Automatic_headlight_on: "Yes",
+            GPS_Navigation: "Yes",
+            Pillion_Seat: "Yes",
+            Instrument_Console: "TFT Digital",
+            Hazard_Warning_Indicator: "Yes",
+            Low_Battery_Indicator: "Yes",
+            Call_SMS_Alerts: "Yes",
+            Low_Fuel_Indicator: "Yes",
+            Mobile_Phone_Connectivity: "Yes",
+            Passenger_Footrest: "Yes",
+            USB_Charging_Port: "Yes",
+            Low_Oil_Indicator: "Yes"
+        },
+        customer_review: {
+            reviews: [
+                {
+                    name: "Arjun Deshmukh",
+                    rating: 4.8,
+                    comment: "Incredible low-end torque and unmistakable exhaust thump."
+                },
+                {
+                    name: "Meera Iyer",
+                    rating: 4.6,
+                    comment: "Solid metal build quality and effortless city-to-highway riding."
+                }
+            ]
+        }
+    },
+    {
+        model: "R 1300 GS",
+        price: "₹20,95,000",
+        brand: "BMW",
+        type: "Adventure",
+        year: 2025,
+        imageURL: "/asset/images/Bike/bmw_r_1300_gs.jpg",
+        description: "The BMW R 1300 GS is the global flagship adventure tourer featuring a 1,300cc boxer-twin ShiftCam engine, lighter EVO Telelever chassis, radar-assisted rider aids, and dynamic suspension adjustment.",
+        specifications: {
+            Engine: "1300cc",
+            Max_Torque: "149Nm @ 6500rpm",
+            Kerb_Weight: "237kg",
+            Fuel_Tank_Capacity: "19L",
+            Body_Type: "Adventure",
+            ABS: "Dual Channel Pro",
+            Tripmeter: "Digital",
+            Clutch: "Wet Anti-Hopping",
+            Overall_Length: "2212mm",
+            Max_Power: "143.5bhp",
+            Mileage: "20 kmpl",
+            Brake_Type: "Disc",
+            Transmission: "6-speed",
+            no_of_Cylinders: 2,
+            LED_light: "Yes",
+            Speedometer: "Digital TFT",
+            Fuel_Type: "Petrol",
+            Seat_Height: "850mm"
+        },
+        features: {
+            Touch_Screen_Display: "No",
+            Odometer: "Digital",
+            Fuel_Gauge: "Yes",
+            Stant_Alarm: "Yes",
+            Battery: "12V, 12Ah Lithium",
+            Anti_Theft_Alarm: "Yes",
+            Automatic_headlight_on: "Yes",
+            GPS_Navigation: "Yes",
+            Pillion_Seat: "Yes",
+            Instrument_Console: "6.5-inch TFT",
+            Hazard_Warning_Indicator: "Yes",
+            Low_Battery_Indicator: "Yes",
+            Call_SMS_Alerts: "Yes",
+            Low_Fuel_Indicator: "Yes",
+            Mobile_Phone_Connectivity: "Yes",
+            Passenger_Footrest: "Yes",
+            USB_Charging_Port: "Yes",
+            Low_Oil_Indicator: "Yes"
+        },
+        customer_review: {
+            reviews: [
+                {
+                    name: "Raghavendra Rao",
+                    rating: 4.9,
+                    comment: "Unmatched long-distance touring comfort and effortless boxer torque."
+                },
+                {
+                    name: "Claire Bennett",
+                    rating: 4.8,
+                    comment: "Lighter and sharper than ever on both tarmac and gravel trails."
+                }
+            ]
+        }
+    },
+    {
+        model: "Continental GT 650",
+        price: "₹3,19,000",
+        brand: "Royal Enfield",
+        type: "Cafe Racer",
+        year: 2025,
+        imageURL: "/asset/images/Bike/royal_enfield_continental_gt_650.jpg",
+        description: "The Royal Enfield Continental GT 650 is a classic parallel-twin cafe racer with clip-on handlebars, sculpted tank ergonomics, and a refined 648cc air/oil-cooled engine.",
+        specifications: {
+            Engine: "648cc",
+            Max_Torque: "52.3Nm @ 5150rpm",
+            Kerb_Weight: "211kg",
+            Fuel_Tank_Capacity: "12.5L",
+            Body_Type: "Cafe Racer",
+            ABS: "Dual Channel",
+            Tripmeter: "Digital",
+            Clutch: "Assist & Slipper",
+            Overall_Length: "2122mm",
+            Max_Power: "47bhp",
+            Mileage: "25 kmpl",
+            Brake_Type: "Disc",
+            Transmission: "6-speed",
+            no_of_Cylinders: 2,
+            LED_light: "Yes",
+            Speedometer: "Analog + Digital",
+            Fuel_Type: "Petrol",
+            Seat_Height: "820mm"
+        },
+        features: {
+            Touch_Screen_Display: "No",
+            Odometer: "Digital",
+            Fuel_Gauge: "Yes",
+            Stant_Alarm: "Yes",
+            Battery: "12V, 12Ah",
+            Anti_Theft_Alarm: "No",
+            Automatic_headlight_on: "Yes",
+            GPS_Navigation: "No",
+            Pillion_Seat: "Yes",
+            Instrument_Console: "Twin-Pod Semi-Digital",
+            Hazard_Warning_Indicator: "Yes",
+            Low_Battery_Indicator: "Yes",
+            Call_SMS_Alerts: "No",
+            Low_Fuel_Indicator: "Yes",
+            Mobile_Phone_Connectivity: "No",
+            Passenger_Footrest: "Yes",
+            USB_Charging_Port: "Yes",
+            Low_Oil_Indicator: "Yes"
+        },
+        customer_review: {
+            reviews: [
+                {
+                    name: "Aditya Khanna",
+                    rating: 4.8,
+                    comment: "Silky-smooth twin-cylinder engine with timeless chrome cafe-racer looks."
+                },
+                {
+                    name: "Lucas Meyer",
+                    rating: 4.6,
+                    comment: "Great exhaust note and engaging weekend canyon carving."
+                }
+            ]
+        }
+    },
+    {
+        model: "CB350RS",
+        price: "₹2,15,500",
+        brand: "Honda",
+        type: "Roadster",
+        year: 2025,
+        imageURL: "/asset/images/Bike/honda_cb350rs.jpg",
+        description: "The Honda CB350RS pairs neo-retro roadster-scrambler styling with a refined 348.36cc single-cylinder engine, traction control, and assist-and-slipper clutch.",
+        specifications: {
+            Engine: "348.36cc",
+            Max_Torque: "30Nm @ 3000rpm",
+            Kerb_Weight: "179kg",
+            Fuel_Tank_Capacity: "15L",
+            Body_Type: "Roadster",
+            ABS: "Dual Channel",
+            Tripmeter: "Digital",
+            Clutch: "Assist & Slipper",
+            Overall_Length: "2171mm",
+            Max_Power: "20.78bhp",
+            Mileage: "35 kmpl",
+            Brake_Type: "Disc",
+            Transmission: "5-speed",
+            no_of_Cylinders: 1,
+            LED_light: "Yes",
+            Speedometer: "Semi-Digital",
+            Fuel_Type: "Petrol",
+            Seat_Height: "800mm"
+        },
+        features: {
+            Touch_Screen_Display: "No",
+            Odometer: "Digital",
+            Fuel_Gauge: "Yes",
+            Stant_Alarm: "Yes",
+            Battery: "12V, 6Ah",
+            Anti_Theft_Alarm: "No",
+            Automatic_headlight_on: "Yes",
+            GPS_Navigation: "Yes",
+            Pillion_Seat: "Yes",
+            Instrument_Console: "Semi-Digital",
+            Hazard_Warning_Indicator: "Yes",
+            Low_Battery_Indicator: "Yes",
+            Call_SMS_Alerts: "Yes",
+            Low_Fuel_Indicator: "Yes",
+            Mobile_Phone_Connectivity: "Yes",
+            Passenger_Footrest: "Yes",
+            USB_Charging_Port: "No",
+            Low_Oil_Indicator: "Yes"
+        },
+        customer_review: {
+            reviews: [
+                {
+                    name: "Pranav Kulkarni",
+                    rating: 4.7,
+                    comment: "Zero vibrations, crisp gearshifts, and sporty scrambler proportions."
+                },
+                {
+                    name: "Nikhil Jain",
+                    rating: 4.5,
+                    comment: "Very refined engine and great highway stability."
+                }
+            ]
+        }
+    },
+    {
+        model: "Access 125",
+        price: "₹82,900",
+        brand: "Suzuki",
+        type: "Scooter",
+        year: 2025,
+        imageURL: "/asset/images/Bike/suzuki_access_125.jpg",
+        description: "The Suzuki Access 125 is one of the most popular 125cc family scooters, known for its peppy SEP engine, roomy floorboard, external fuel filler, and reliable fuel economy.",
+        specifications: {
+            Engine: "124cc",
+            Max_Torque: "10Nm @ 5500rpm",
+            Kerb_Weight: "103kg",
+            Fuel_Tank_Capacity: "5L",
+            Body_Type: "Scooter",
+            ABS: "CBS",
+            Tripmeter: "Digital",
+            Clutch: "Automatic (CVT)",
+            Overall_Length: "1870mm",
+            Max_Power: "8.6bhp",
+            Mileage: "45 kmpl",
+            Brake_Type: "Disc / Drum",
+            Transmission: "CVT Automatic",
+            no_of_Cylinders: 1,
+            LED_light: "Yes",
+            Speedometer: "Digital",
+            Fuel_Type: "Petrol",
+            Seat_Height: "773mm"
+        },
+        features: {
+            Touch_Screen_Display: "No",
+            Odometer: "Digital",
+            Fuel_Gauge: "Yes",
+            Stant_Alarm: "Yes",
+            Battery: "12V, 4Ah",
+            Anti_Theft_Alarm: "No",
+            Automatic_headlight_on: "Yes",
+            GPS_Navigation: "Yes",
+            Pillion_Seat: "Yes",
+            Instrument_Console: "Bluetooth Digital",
+            Hazard_Warning_Indicator: "Yes",
+            Low_Battery_Indicator: "Yes",
+            Call_SMS_Alerts: "Yes",
+            Low_Fuel_Indicator: "Yes",
+            Mobile_Phone_Connectivity: "Yes",
+            Passenger_Footrest: "Yes",
+            USB_Charging_Port: "Yes",
+            Low_Oil_Indicator: "Yes"
+        },
+        customer_review: {
+            reviews: [
+                {
+                    name: "Pooja Deshpande",
+                    rating: 4.7,
+                    comment: "Lightweight, quick pickup in traffic, and very comfortable for daily errands."
+                },
+                {
+                    name: "Manoj Tiwari",
+                    rating: 4.5,
+                    comment: "Reliable 125cc engine with consistently strong mileage."
+                }
+            ]
+        }
+    },
+    {
+        model: "SXL 125",
+        price: "₹1,32,000",
+        brand: "Vespa",
+        type: "Scooter",
+        year: 2025,
+        imageURL: "/asset/images/Bike/vespa_sxl_125.jpg",
+        description: "The Vespa SXL 125 brings iconic Italian monocoque steel body styling, rectangular headlamp heritage, and refined 125cc performance to urban scooter commuting.",
+        specifications: {
+            Engine: "124.45cc",
+            Max_Torque: "9.6Nm @ 5500rpm",
+            Kerb_Weight: "115kg",
+            Fuel_Tank_Capacity: "7.4L",
+            Body_Type: "Retro Scooter",
+            ABS: "CBS",
+            Tripmeter: "Digital",
+            Clutch: "Automatic (CVT)",
+            Overall_Length: "1770mm",
+            Max_Power: "9.78bhp",
+            Mileage: "42 kmpl",
+            Brake_Type: "Disc / Drum",
+            Transmission: "CVT Automatic",
+            no_of_Cylinders: 1,
+            LED_light: "Yes",
+            Speedometer: "Analog + Digital",
+            Fuel_Type: "Petrol",
+            Seat_Height: "770mm"
+        },
+        features: {
+            Touch_Screen_Display: "No",
+            Odometer: "Digital",
+            Fuel_Gauge: "Yes",
+            Stant_Alarm: "No",
+            Battery: "12V, 5Ah",
+            Anti_Theft_Alarm: "No",
+            Automatic_headlight_on: "Yes",
+            GPS_Navigation: "No",
+            Pillion_Seat: "Yes",
+            Instrument_Console: "Semi-Digital",
+            Hazard_Warning_Indicator: "No",
+            Low_Battery_Indicator: "Yes",
+            Call_SMS_Alerts: "No",
+            Low_Fuel_Indicator: "Yes",
+            Mobile_Phone_Connectivity: "No",
+            Passenger_Footrest: "Yes",
+            USB_Charging_Port: "Yes",
+            Low_Oil_Indicator: "Yes"
+        },
+        customer_review: {
+            reviews: [
+                {
+                    name: "Riya Kapoor",
+                    rating: 4.5,
+                    comment: "Head-turning Italian design and solid steel-body build quality."
+                },
+                {
+                    name: "Marco Rossi",
+                    rating: 4.4,
+                    comment: "Smooth city rider with timeless Vespa charm."
+                }
+            ]
+        }
+    },
+    {
+        model: "NMAX 155",
+        price: "₹1,65,000",
+        brand: "Yamaha",
+        type: "Scooter",
+        year: 2025,
+        imageURL: "/asset/images/Bike/yamaha_nmax_155.jpg",
+        description: "The Yamaha NMAX 155 is a globally best-selling maxi-scooter combining a 155cc liquid-cooled VVA engine, dual-channel ABS, traction control, and relaxed step-through touring ergonomics.",
+        specifications: {
+            Engine: "155cc",
+            Max_Torque: "13.9Nm @ 6500rpm",
+            Kerb_Weight: "131kg",
+            Fuel_Tank_Capacity: "7.1L",
+            Body_Type: "Maxi-Scooter",
+            ABS: "Dual Channel",
+            Tripmeter: "Digital",
+            Clutch: "Automatic (CVT)",
+            Overall_Length: "1935mm",
+            Max_Power: "15.1bhp",
+            Mileage: "40 kmpl",
+            Brake_Type: "Disc",
+            Transmission: "CVT Automatic",
+            no_of_Cylinders: 1,
+            LED_light: "Yes",
+            Speedometer: "Digital LCD",
+            Fuel_Type: "Petrol",
+            Seat_Height: "765mm"
+        },
+        features: {
+            Touch_Screen_Display: "No",
+            Odometer: "Digital",
+            Fuel_Gauge: "Yes",
+            Stant_Alarm: "Yes",
+            Battery: "12V, 6Ah",
+            Anti_Theft_Alarm: "Yes",
+            Automatic_headlight_on: "Yes",
+            GPS_Navigation: "No",
+            Pillion_Seat: "Yes",
+            Instrument_Console: "Connected LCD",
+            Hazard_Warning_Indicator: "Yes",
+            Low_Battery_Indicator: "Yes",
+            Call_SMS_Alerts: "Yes",
+            Low_Fuel_Indicator: "Yes",
+            Mobile_Phone_Connectivity: "Yes",
+            Passenger_Footrest: "Yes",
+            USB_Charging_Port: "Yes",
+            Low_Oil_Indicator: "Yes"
+        },
+        customer_review: {
+            reviews: [
+                {
+                    name: "Kenji Sato",
+                    rating: 4.8,
+                    comment: "Effortless highway stability and plenty of legroom for daily commuting."
+                },
+                {
+                    name: "Tanya Verma",
+                    rating: 4.6,
+                    comment: "Dual-channel ABS and VVA punch make it stand out from regular scooters."
+                }
+            ]
+        }
+    },
+    {
+        model: "F77 Mach 2",
+        price: "₹2,99,000",
+        brand: "Ultraviolette",
+        type: "Electric Bike",
+        year: 2025,
+        imageURL: "/asset/images/Bike/ultraviolette_f77_mach_2.jpg",
+        description: "The Ultraviolette F77 Mach 2 is a flagship electric sport motorcycle offering up to 323 km IDC range, 155 km/h top speed, multi-level regen braking, and dynamic traction control.",
+        specifications: {
+            Engine: "30 kW PMSM Electric",
+            Max_Torque: "100Nm",
+            Kerb_Weight: "207kg",
+            Fuel_Tank_Capacity: "10.3 kWh Battery",
+            Body_Type: "Electric Sport",
+            ABS: "Dual Channel",
+            Tripmeter: "Digital",
+            Clutch: "Direct Drive",
+            Overall_Length: "2020mm",
+            Max_Power: "40.2bhp",
+            Mileage: "323 km/charge",
+            Brake_Type: "Disc",
+            Transmission: "Single Speed Automatic",
+            no_of_Cylinders: 0,
+            LED_light: "Yes",
+            Speedometer: "Digital TFT",
+            Fuel_Type: "Electric",
+            Seat_Height: "800mm"
+        },
+        features: {
+            Touch_Screen_Display: "No",
+            Odometer: "Digital",
+            Fuel_Gauge: "Battery SoC",
+            Stant_Alarm: "Yes",
+            Battery: "10.3 kWh Li-Ion",
+            Anti_Theft_Alarm: "Yes",
+            Automatic_headlight_on: "Yes",
+            GPS_Navigation: "Yes",
+            Pillion_Seat: "Yes",
+            Instrument_Console: "5-inch TFT",
+            Hazard_Warning_Indicator: "Yes",
+            Low_Battery_Indicator: "Yes",
+            Call_SMS_Alerts: "Yes",
+            Low_Fuel_Indicator: "Low Battery",
+            Mobile_Phone_Connectivity: "Yes",
+            Passenger_Footrest: "Yes",
+            USB_Charging_Port: "Yes",
+            Low_Oil_Indicator: "No"
+        },
+        customer_review: {
+            reviews: [
+                {
+                    name: "Varun Nair",
+                    rating: 4.9,
+                    comment: "Instantaneous electric torque and futuristic aviation-inspired bodywork."
+                },
+                {
+                    name: "Elena Novak",
+                    rating: 4.7,
+                    comment: "Real-world range easily covers intercity weekend runs."
+                }
+            ]
+        }
+    },
+    {
+        model: "RV400",
+        price: "₹1,39,950",
+        brand: "Revolt",
+        type: "Electric Bike",
+        year: 2025,
+        imageURL: "/asset/images/Bike/revolt_rv400.jpg",
+        description: "The Revolt RV400 is an urban electric street motorcycle featuring a removable 3.24 kWh lithium-ion battery, 150 km claimed range, USD front forks, and app-connected diagnostics.",
+        specifications: {
+            Engine: "3 kW Mid-Drive Electric",
+            Max_Torque: "170Nm (Wheel)",
+            Kerb_Weight: "108kg",
+            Fuel_Tank_Capacity: "3.24 kWh Battery",
+            Body_Type: "Electric Street",
+            ABS: "CBS",
+            Tripmeter: "Digital",
+            Clutch: "Direct Drive",
+            Overall_Length: "2000mm",
+            Max_Power: "4.1bhp",
+            Mileage: "150 km/charge",
+            Brake_Type: "Disc",
+            Transmission: "Single Speed Automatic",
+            no_of_Cylinders: 0,
+            LED_light: "Yes",
+            Speedometer: "Digital LCD",
+            Fuel_Type: "Electric",
+            Seat_Height: "814mm"
+        },
+        features: {
+            Touch_Screen_Display: "No",
+            Odometer: "Digital",
+            Fuel_Gauge: "Battery SoC",
+            Stant_Alarm: "Yes",
+            Battery: "3.24 kWh Removable",
+            Anti_Theft_Alarm: "Yes",
+            Automatic_headlight_on: "Yes",
+            GPS_Navigation: "Yes",
+            Pillion_Seat: "Yes",
+            Instrument_Console: "Digital",
+            Hazard_Warning_Indicator: "Yes",
+            Low_Battery_Indicator: "Yes",
+            Call_SMS_Alerts: "Yes",
+            Low_Fuel_Indicator: "Low Battery",
+            Mobile_Phone_Connectivity: "Yes",
+            Passenger_Footrest: "Yes",
+            USB_Charging_Port: "Yes",
+            Low_Oil_Indicator: "No"
+        },
+        customer_review: {
+            reviews: [
+                {
+                    name: "Saurabh Joshi",
+                    rating: 4.5,
+                    comment: "Removable battery makes apartment charging super convenient."
+                },
+                {
+                    name: "Komal Singh",
+                    rating: 4.3,
+                    comment: "Light weight and ultra-low running cost for office commutes."
+                }
+            ]
+        }
+    },
+    {
+        model: "S2 Del Mar",
+        price: "₹12,90,000",
+        brand: "LiveWire",
+        type: "Electric Bike",
+        year: 2025,
+        imageURL: "/asset/images/Bike/livewire_s2_del_mar.jpg",
+        description: "The LiveWire S2 Del Mar is a Harley-Davidson-backed global electric flat-track street motorcycle built on the modular S2 Arrow platform with 84 hp and rapid 0-100 km/h acceleration.",
+        specifications: {
+            Engine: "63 kW S2 Arrow Electric",
+            Max_Torque: "263Nm",
+            Kerb_Weight: "198kg",
+            Fuel_Tank_Capacity: "10.5 kWh Battery",
+            Body_Type: "Electric Street Tracker",
+            ABS: "Cornering ABS",
+            Tripmeter: "Digital",
+            Clutch: "Direct Drive",
+            Overall_Length: "2125mm",
+            Max_Power: "84bhp",
+            Mileage: "181 km/charge",
+            Brake_Type: "Disc",
+            Transmission: "Single Speed Direct",
+            no_of_Cylinders: 0,
+            LED_light: "Yes",
+            Speedometer: "Circular TFT",
+            Fuel_Type: "Electric",
+            Seat_Height: "817mm"
+        },
+        features: {
+            Touch_Screen_Display: "No",
+            Odometer: "Digital",
+            Fuel_Gauge: "Battery SoC",
+            Stant_Alarm: "Yes",
+            Battery: "10.5 kWh Li-Ion",
+            Anti_Theft_Alarm: "Yes",
+            Automatic_headlight_on: "Yes",
+            GPS_Navigation: "Yes",
+            Pillion_Seat: "No",
+            Instrument_Console: "4-inch Round TFT",
+            Hazard_Warning_Indicator: "Yes",
+            Low_Battery_Indicator: "Yes",
+            Call_SMS_Alerts: "Yes",
+            Low_Fuel_Indicator: "Low Battery",
+            Mobile_Phone_Connectivity: "Yes",
+            Passenger_Footrest: "No",
+            USB_Charging_Port: "Yes",
+            Low_Oil_Indicator: "No"
+        },
+        customer_review: {
+            reviews: [
+                {
+                    name: "Daniel Carter",
+                    rating: 4.8,
+                    comment: "Blistering city acceleration with sharp flat-tracker handling."
+                },
+                {
+                    name: "Maya Brooks",
+                    rating: 4.6,
+                    comment: "Clean minimalist cockpit and Level 2 fast charging convenience."
+                }
+            ]
+        }
+    },
+    {
+        model: "iQube",
+        price: "₹1,17,600",
+        brand: "TVS",
+        type: "Electric Scooter",
+        year: 2025,
+        imageURL: "/asset/images/Bike/tvs_iqube.jpg",
+        description: "The TVS iQube is a popular family electric scooter combining a silent hub-mounted motor, 3.4 kWh IP67 battery pack, 32L underseat storage, and SmartXonnect TFT navigation.",
+        specifications: {
+            Engine: "4.4 kW BLDC Hub Motor",
+            Max_Torque: "140Nm (Wheel)",
+            Kerb_Weight: "118.8kg",
+            Fuel_Tank_Capacity: "3.4 kWh Battery",
+            Body_Type: "Electric Scooter",
+            ABS: "CBS",
+            Tripmeter: "Digital",
+            Clutch: "Direct Drive",
+            Overall_Length: "1805mm",
+            Max_Power: "5.9bhp",
+            Mileage: "100 km/charge",
+            Brake_Type: "Disc / Drum",
+            Transmission: "Automatic",
+            no_of_Cylinders: 0,
+            LED_light: "Yes",
+            Speedometer: "Digital TFT",
+            Fuel_Type: "Electric",
+            Seat_Height: "770mm"
+        },
+        features: {
+            Touch_Screen_Display: "Yes",
+            Odometer: "Digital",
+            Fuel_Gauge: "Battery SoC",
+            Stant_Alarm: "Yes",
+            Battery: "3.4 kWh Li-Ion",
+            Anti_Theft_Alarm: "Yes",
+            Automatic_headlight_on: "Yes",
+            GPS_Navigation: "Yes",
+            Pillion_Seat: "Yes",
+            Instrument_Console: "5-inch TFT",
+            Hazard_Warning_Indicator: "Yes",
+            Low_Battery_Indicator: "Yes",
+            Call_SMS_Alerts: "Yes",
+            Low_Fuel_Indicator: "Low Battery",
+            Mobile_Phone_Connectivity: "Yes",
+            Passenger_Footrest: "Yes",
+            USB_Charging_Port: "Yes",
+            Low_Oil_Indicator: "No"
+        },
+        customer_review: {
+            reviews: [
+                {
+                    name: "Sunita Kulkarni",
+                    rating: 4.8,
+                    comment: "Very smooth ride, spacious seat, and dependable real-world range."
+                },
+                {
+                    name: "Rajesh Sharma",
+                    rating: 4.6,
+                    comment: "Reverse park assist and large boot space make city errands effortless."
                 }
             ]
         }

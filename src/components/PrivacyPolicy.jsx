@@ -1,9 +1,15 @@
 import React from "react";
+import SeoMeta from "./SeoMeta";
 import "./PrivacyPolicy.css";
 
 const PrivacyPolicy = () => {
   return (
-    <div className="container mt-5">
+    <div className="container mt-5 privacy-policy-page">
+      <SeoMeta
+        title="Privacy Policy | BikeBook"
+        description="Read the BikeBook Privacy Policy covering information collection, usage, cookies, and data protection."
+        canonicalPath="/privacy"
+      />
       <div className="row justify-content-center">
         <div className="col-lg-8">
           <h1 className="text-center mb-4">Privacy Policy</h1>

@@ -29,9 +29,9 @@ const UserReviews = () => {
 		},
 	];
 	return (
-		<div className="container">
-			<h4 className="my-4">User Reviews</h4>
-			<div className="row">
+		<div className="container my-5">
+			<h4 className="fw-bold mb-4">User Reviews</h4>
+			<div className="row g-4">
 				{reviews.map((review, index) => (
 					<div className="col-12 col-md-6" key={index}>
 						<UserReviewCart review={review} />

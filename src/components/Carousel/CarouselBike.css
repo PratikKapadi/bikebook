@@ -1,39 +1,43 @@
+.carousel-container {
+  position: relative;
+  padding: 16px 8px 28px;
+}
 
+.image-slide {
+  padding: 8px;
+}
 
-    .carousel-container {
-      position: relative;
-      padding: 20px;
-    }
-    
-    .image-slide {
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      padding: 10px;
-    }
-    
-    .carousel-image {
-      width: 100%;
-      height: auto;
-      max-height: 250px;
-      object-fit: cover;
-      border-radius: 10px;
-      border: 2px solid #ddd;
-      transition: transform 0.3s ease;
-    }
-    
-    .carousel-image:hover {
-      transform: scale(1.05);
-    }
-    
-    .slick-dots li button:before {
-      font-size: 12px;
-      color: #888;
-    }
-    
-    .slick-dots li.slick-active button:before {
-      color: #333;
-    }
+.popular-global-card {
+  border: 1px solid #ddd;
+  border-radius: 14px;
+  overflow: hidden;
+  background-color: #ffffff;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
 
-    
-    
+.popular-global-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 0.5rem 1.25rem rgba(0, 0, 0, 0.12);
+}
+
+.carousel-image {
+  width: 100%;
+  height: 190px;
+  object-fit: contain;
+  background-color: #ffffff;
+  padding: 10px;
+}
+
+.popular-global-footer {
+  background-color: #4a4946;
+  color: #ffffff;
+}
+
+.slick-dots li button:before {
+  font-size: 12px;
+  color: #888;
+}
+
+.slick-dots li.slick-active button:before {
+  color: #dc3545;
+}

@@ -1,0 +1,22 @@
+.emi-hero-card {
+  background-color: #dcdada;
+}
+
+.emi-summary-card {
+  background-color: #4a4946;
+  color: #ffffff;
+}
+
+.emi-slider {
+  accent-color: #dc3545;
+  cursor: pointer;
+}
+
+.emi-tenure-btn {
+  min-width: 64px;
+}
+
+.emi-bike-preview {
+  max-height: 180px;
+  object-fit: contain;
+}

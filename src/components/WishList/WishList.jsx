@@ -1,59 +1,90 @@
 import React, { useContext } from "react";
-import { WishlistContext } from "../../App";
-import { FaRegTrashAlt } from "react-icons/fa";
+import { Link } from "react-router-dom";
+import { FaExchangeAlt, FaHeart } from "react-icons/fa";
 import { toast } from "react-toastify";
-import { useNavigate } from "react-router-dom";
+import { WishlistContext } from "../../App";
+import BikeCard from "../BrandBikes/BikeCard";
+import SeoMeta from "../SeoMeta";
 import EmptyWishList from "./EmptyWishList";
 
 const WishList = () => {
-	const navigate=useNavigate()
-	const { wishlist, removeFromWishlist } = useContext(WishlistContext);
+	const { wishlist, removeFromWishlist, clearWishlist } =
+		useContext(WishlistContext);
+
+	const seoTag = (
+		<SeoMeta
+			title={`My Wishlist (${wishlist.length}) | BikeBook`}
+			description="View your shortlisted bikes, scooters, and electric two-wheelers on BikeBook. Compare saved models, check city on-road prices, and plan EMI."
+			canonicalPath="/wishlist"
+		/>
+	);
+
+	if (wishlist.length === 0) {
+		return (
+			<>
+				{seoTag}
+				<EmptyWishList />
+			</>
+		);
+	}
+
+	const handleRemove = (item) => {
+		removeFromWishlist(item);
+		toast.success(`Removed ${item.brand} ${item.model} from wishlist`, {
+			theme: "dark",
+		});
+	};
+
+	const handleClearAll = () => {
+		clearWishlist();
+		toast.info("Wishlist cleared", { theme: "dark" });
+	};
+
 	return (
-		<div className="text-center">
-			{wishlist.length === 0 ? (
-				<EmptyWishList/>
-			) : (
-				<div className="d-flex flex-column gap-3">
-					<h2 className="ms-3">My Wishlist</h2>
-					<ul className="list-group">
-						{wishlist.map((item) => {
-							return (
-								<li className="list-group-item">
-									<div className="d-flex justify-content-between align-items-center" >
-										<div>
-											<img
-												src={item.imageURL}
-												alt={item.model}
-												width={150}
-												height={120}
-											/>
-										</div>
-										<div onClick={()=>{
-										navigate(`/bike/${item.model}`)
-									}}>
-											{item.brand} {item.model}
-										</div>
-										<div>{item.price}.00</div>
-										<div>
-											<button
-												className="btn btn-outline-danger"
-												onClick={() => {
-													removeFromWishlist(item);
-													toast.success("Remove From wishlist", {
-														theme: "dark",
-													});
-												}}
-											>
-												<FaRegTrashAlt />
-											</button>
-										</div>
-									</div>
-								</li>
-							);
-						})}
-					</ul>
+		<div className="container my-4">
+			{seoTag}
+			<div className="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3 mb-4">
+				<div>
+					<h1 className="h2 fw-bold mb-1 d-flex align-items-center gap-2">
+						<FaHeart className="text-danger" />
+						<span>My Wishlist</span>
+						<span className="badge bg-dark fs-6 rounded-5">
+							{wishlist.length} Saved
+						</span>
+					</h1>
+					<p className="text-muted mb-0">
+						Compare your shortlisted rides, check city on-road prices, or calculate monthly EMI.
+					</p>
 				</div>
-			)}
+
+				<div className="d-flex flex-wrap gap-2">
+					{wishlist.length >= 2 && (
+						<Link
+							to={`/compare/${encodeURIComponent(
+								wishlist[0].model
+							)}/${encodeURIComponent(wishlist[1].model)}`}
+							className="btn btn-danger rounded-5 fw-semibold"
+						>
+							<FaExchangeAlt className="me-1" /> Compare First 2
+						</Link>
+					)}
+					<button
+						type="button"
+						className="btn btn-outline-dark rounded-5"
+						onClick={handleClearAll}
+					>
+						Clear All
+					</button>
+				</div>
+			</div>
+
+			<div className="row g-4">
+				{wishlist.map((item) => (
+					<div className="col-12 col-md-6 col-lg-4" key={item.model}>
+						<BikeCard bike={item} onRemove={handleRemove} />
+					</div>
+				))}
+			</div>
 		</div>
 	);
 };

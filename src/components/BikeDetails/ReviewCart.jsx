@@ -1,30 +1,40 @@
-import { IoMdPerson } from "react-icons/io";
+import React from "react";
+import { FaUser } from "react-icons/fa";
 import { Rating } from "react-simple-star-rating";
 
 const ReviewCart = ({ review }) => {
 	return (
-		<div className="card mb-3" style={{ maxWidth: "530px" }}>
-			<div className="row g-0">
-				<div className="col-md-4 text-center pt-3">
-					<IoMdPerson size={150} />
-				</div>
-				<div
-					className="col-md-8 rounded "
-					style={{ background: "#4a4946", color: "#fff" }}
-				>
-					<div className="card-body">
-						<h5 className="card-title">{review.name}</h5>
+		<div className="card border-0 shadow-sm rounded-4 overflow-hidden bikebook-card h-100">
+			<div
+				className="card-body p-4 d-flex flex-column justify-content-between"
+				style={{ background: "#4a4946", color: "#fff" }}
+			>
+				<div>
+					<div className="d-flex align-items-center justify-content-between gap-2 mb-3">
+						<div className="d-flex align-items-center gap-3">
+							<div
+								className="rounded-circle bg-danger d-flex align-items-center justify-content-center flex-shrink-0"
+								style={{ width: "44px", height: "44px" }}
+							>
+								<FaUser size={18} color="#fff" />
+							</div>
+							<div>
+								<h6 className="card-title fw-bold mb-0">{review.name}</h6>
+								<small className="text-light opacity-75">Verified Rider</small>
+							</div>
+						</div>
 						<Rating
 							initialValue={review.rating}
 							fillColor="#ffe700"
-							size={25}
+							size={20}
 							allowFraction
 							readonly
 						/>
-						<hr className="text-light" />
-
-						<p className="card-text text-light">"{review.comment}"</p>
 					</div>
+					<hr className="border-secondary my-2" />
+					<p className="card-text text-light opacity-90 mb-0">
+						&ldquo;{review.comment}&rdquo;
+					</p>
 				</div>
 			</div>
 		</div>
