@@ -26,6 +26,7 @@ Run from the project root (`bikebook/`):
 
 ```text
 bikebook/
+├── vercel.json            # SPA rewrite for client-side React Router routes
 ├── public/
 │   ├── index.html         # Base SEO meta, Open Graph & Twitter tags
 │   ├── manifest.json      # BikeBook PWA manifest
@@ -115,7 +116,7 @@ Documented from the current codebase so agents do not misread them or break assu
 - **Auth forms (`src/components/user/LoginForm.jsx`, `SignUpForm.jsx`):** UI-only flows using `react-toastify` alerts with no backend or persistent user session.
 - **Sitemap domain (`public/sitemap.xml`):** Uses `https://bikebook.example.com` as placeholder base URL until a production domain is configured.
 - **CSS / filename typos:** `src/components/TopSelingBikes.jsx` (single `l`), `Stant_Alarm` key in `bikes_data.js` / `BikeComDetails.jsx`.
-- **Tests & `package.json`:** `src/App.test.js` still contains the default CRA `"learn react"` test, and `package.json` lists `"bikebook": "file:../bikebook"` under `dependencies`.
+- **Tests:** `src/App.test.js` still contains the default CRA `"learn react"` test.
 
 ---
 
