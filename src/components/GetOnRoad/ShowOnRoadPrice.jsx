@@ -70,7 +70,7 @@ const ShowOnRoadPrice = ({ model }) => {
 				image={bike.imageURL}
 				canonicalPath={`/OnRoadPrice/${encodeURIComponent(bike.model)}`}
 			/>
-			<div className="d-flex flex-column flex-md-row mt-3 h-100 px-lg-3 gap-4 w-100">
+			<div className="d-flex flex-column flex-md-row mt-3 px-0 px-lg-3 gap-4 w-100 align-items-start">
 				<div className="text-left w-100 h-100">
 					<img
 						src={bike.imageURL}
@@ -163,69 +163,71 @@ const ShowOnRoadPrice = ({ model }) => {
 						)}
 					</div>
 
-					<table className="table">
-						<tbody>
-							<tr>
-								<th className="py-3">Ex-Showroom Price</th>
-								<td className="py-3 text-end">{formatINR(breakdown.exShowroom)}</td>
-							</tr>
-							<tr>
-								<th className="py-3">
-									RTO Road Tax ({breakdown.roadTaxRate}% &bull; {cityData.state})
-								</th>
-								<td className="py-3 text-end">
-									{breakdown.roadTax === 0 ? "₹0 (EV Exempt)" : formatINR(breakdown.roadTax)}
-								</td>
-							</tr>
-							<tr>
-								<th className="py-3">
-									{includeOwnDamage
-										? "Insurance (5-Yr TP + 1-Yr OD)"
-										: "Mandatory 5-Yr Third-Party Insurance"}
-								</th>
-								<td className="py-3 text-end">{formatINR(breakdown.insurance)}</td>
-							</tr>
-							<tr>
-								<th className="py-3">Registration &amp; RC Smart Card</th>
-								<td className="py-3 text-end">
-									{breakdown.registrationFee + breakdown.smartCardFee === 0
-										? "₹0 (MoRTH EV Waiver)"
-										: formatINR(breakdown.registrationFee + breakdown.smartCardFee)}
-								</td>
-							</tr>
-							<tr>
-								<th className="py-3">HSRP Plate &amp; Statutory Charges</th>
-								<td className="py-3 text-end">{formatINR(breakdown.hsrpCharges)}</td>
-							</tr>
-							{breakdown.isElectric && (
+					<div className="table-responsive">
+						<table className="table mb-0 align-middle">
+							<tbody>
 								<tr>
-									<th className="py-3">Home Charger</th>
-									<td className="py-3 text-end">
-										{breakdown.chargerCost === 0
-											? "Bundled (₹0)"
-											: formatINR(breakdown.chargerCost)}
+									<th className="py-3">Ex-Showroom Price</th>
+									<td className="py-3 text-end text-nowrap">{formatINR(breakdown.exShowroom)}</td>
+								</tr>
+								<tr>
+									<th className="py-3">
+										RTO Road Tax ({breakdown.roadTaxRate}% &bull; {cityData.state})
+									</th>
+									<td className="py-3 text-end text-nowrap">
+										{breakdown.roadTax === 0 ? "₹0 (EV Exempt)" : formatINR(breakdown.roadTax)}
 									</td>
 								</tr>
-							)}
-							<tr className="table-active">
-								<th className="py-3 fs-5">Estimated On-Road Price</th>
-								<td className="py-3 text-end fw-bold fs-5 text-danger">
-									{formatINR(breakdown.totalOnRoad)}
-								</td>
-							</tr>
-						</tbody>
-					</table>
+								<tr>
+									<th className="py-3">
+										{includeOwnDamage
+											? "Insurance (5-Yr TP + 1-Yr OD)"
+											: "Mandatory 5-Yr Third-Party Insurance"}
+									</th>
+									<td className="py-3 text-end text-nowrap">{formatINR(breakdown.insurance)}</td>
+								</tr>
+								<tr>
+									<th className="py-3">Registration &amp; RC Smart Card</th>
+									<td className="py-3 text-end text-nowrap">
+										{breakdown.registrationFee + breakdown.smartCardFee === 0
+											? "₹0 (MoRTH EV Waiver)"
+											: formatINR(breakdown.registrationFee + breakdown.smartCardFee)}
+									</td>
+								</tr>
+								<tr>
+									<th className="py-3">HSRP Plate &amp; Statutory Charges</th>
+									<td className="py-3 text-end text-nowrap">{formatINR(breakdown.hsrpCharges)}</td>
+								</tr>
+								{breakdown.isElectric && (
+									<tr>
+										<th className="py-3">Home Charger</th>
+										<td className="py-3 text-end text-nowrap">
+											{breakdown.chargerCost === 0
+												? "Bundled (₹0)"
+												: formatINR(breakdown.chargerCost)}
+										</td>
+									</tr>
+								)}
+								<tr className="table-active">
+									<th className="py-3 fs-5">Estimated On-Road Price</th>
+									<td className="py-3 text-end text-nowrap fw-bold fs-5 text-danger">
+										{formatINR(breakdown.totalOnRoad)}
+									</td>
+								</tr>
+							</tbody>
+						</table>
+					</div>
 
 					<div className="d-flex flex-wrap gap-2">
 						<Link
 							to={`/emi-calculator/${bike.model}`}
-							className="btn btn-danger rounded-5"
+							className="btn btn-danger rounded-5 flex-grow-1 flex-sm-grow-0"
 						>
 							Calculate EMI for {bike.model}
 						</Link>
 						<Link
 							to={`/compare/${bike.model}/Hunter 350`}
-							className="btn btn-outline-dark rounded-5"
+							className="btn btn-outline-dark rounded-5 flex-grow-1 flex-sm-grow-0"
 						>
 							Compare with Another Bike
 						</Link>

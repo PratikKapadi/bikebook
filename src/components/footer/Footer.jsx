@@ -17,27 +17,29 @@ const Footer = () => {
         <p className="mt-3">Connect Us On</p>
 
         {/* Social Icons */}
-        <div className="d-flex justify-content-center mb-4">
-          <a href="https://facebook.com" className="text-light mx-3">
-            <FaFacebook size={30} />
+        <div className="d-flex flex-wrap justify-content-center gap-4 mb-4">
+          <a href="https://facebook.com" className="text-light" aria-label="Facebook">
+            <FaFacebook size={28} />
           </a>
-          <a href="https://instagram.com" className="text-light mx-3">
-            <FaInstagram size={30} />
+          <a href="https://instagram.com" className="text-light" aria-label="Instagram">
+            <FaInstagram size={28} />
           </a>
-          <a href="https://whatsapp.com" className="text-light mx-3">
-            <FaWhatsapp size={30} />
+          <a href="https://whatsapp.com" className="text-light" aria-label="WhatsApp">
+            <FaWhatsapp size={28} />
           </a>
-          <a href="https://youtube.com" className="text-light mx-3">
-            <FaYoutube size={30} />
+          <a href="https://youtube.com" className="text-light" aria-label="YouTube">
+            <FaYoutube size={28} />
           </a>
         </div>
 
         {/* Copyright Section */}
-        <p className="mb-0">
-          Copyright &copy; 2024 All rights reserved | 
-          <Link to='/visitor-agreement' className="text-light mx-2">Visitor Agreement</Link> &amp; 
-          <Link to='/privacy' className="text-light mx-2">Privacy Policy</Link>
-        </p>
+        <div className="small d-flex flex-wrap justify-content-center align-items-center gap-2">
+          <span>Copyright &copy; 2024 All rights reserved</span>
+          <span className="d-none d-sm-inline">|</span>
+          <Link to='/visitor-agreement' className="text-light">Visitor Agreement</Link>
+          <span>&amp;</span>
+          <Link to='/privacy' className="text-light">Privacy Policy</Link>
+        </div>
       </div>
     </footer>
   );

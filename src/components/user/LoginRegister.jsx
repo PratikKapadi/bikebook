@@ -8,7 +8,7 @@ const LoginRegister = () => {
 	const [isNewUser, setIsNewUser] = useState(false);
 
 	return (
-		<div className="container my-5">
+		<div className="container my-3 my-md-5">
 			<SeoMeta
 				title="Login or Register | BikeBook"
 				description="Sign in or create a BikeBook account to shortlist bikes, compare models, and plan two-wheeler EMIs."

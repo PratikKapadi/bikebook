@@ -213,7 +213,7 @@ const EmiCalculator = () => {
 
               {priceType === "onRoad" && (
                 <>
-                  <div className="col-12 col-md-3">
+                  <div className="col-12 col-sm-6 col-md-3">
                     <label className="form-label fw-semibold" htmlFor="emi-state">
                       State
                     </label>
@@ -230,7 +230,7 @@ const EmiCalculator = () => {
                       ))}
                     </select>
                   </div>
-                  <div className="col-12 col-md-3">
+                  <div className="col-12 col-sm-6 col-md-3">
                     <label className="form-label fw-semibold" htmlFor="emi-city">
                       City
                     </label>
@@ -259,7 +259,7 @@ const EmiCalculator = () => {
                 <label className="form-label fw-semibold mb-0" htmlFor="emi-downpayment">
                   Down Payment ({downPaymentPercent.toFixed(0)}%)
                 </label>
-                <div className="d-flex align-items-center gap-2">
+                <div className="d-flex flex-wrap align-items-center gap-2">
                   {DOWN_PAYMENT_PRESETS.map((pct) => (
                     <button
                       key={pct}
@@ -278,7 +278,7 @@ const EmiCalculator = () => {
                     id="emi-downpayment"
                     type="number"
                     className="form-control form-control-sm text-end fw-semibold"
-                    style={{ width: "120px" }}
+                    style={{ width: "110px", maxWidth: "100%" }}
                     min={0}
                     max={vehiclePrice}
                     step={1000}
@@ -305,7 +305,7 @@ const EmiCalculator = () => {
 
             {/* Interest Rate */}
             <div className="bg-white rounded-3 p-3 mb-3">
-              <div className="d-flex justify-content-between align-items-center mb-2">
+              <div className="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2">
                 <label className="form-label fw-semibold mb-0" htmlFor="emi-rate">
                   Interest Rate (% p.a.)
                 </label>
@@ -385,7 +385,7 @@ const EmiCalculator = () => {
 
         {/* Summary Card */}
         <div className="col-12 col-lg-5">
-          <div className="card border-0 shadow rounded-4 p-4 h-100 emi-summary-card">
+          <div className="card border-0 shadow rounded-4 p-3 p-md-4 h-100 emi-summary-card">
             <div className="text-center bg-white rounded-4 p-3 mb-3">
               <img
                 src={activeBike.imageURL}
@@ -402,39 +402,39 @@ const EmiCalculator = () => {
 
             <div className="text-center py-3 border-bottom border-secondary">
               <p className="text-light opacity-75 mb-1">Estimated Monthly EMI</p>
-              <h1 className="fw-bold mb-0" style={{ color: "#ffe700" }}>
+              <h2 className="h1 fw-bold mb-0 emi-amount" style={{ color: "#ffe700" }}>
                 {formatINR(monthlyEmi)}
                 <span className="fs-6 fw-normal text-light opacity-75"> / month</span>
-              </h1>
+              </h2>
               <small className="text-light opacity-75">
                 for {tenureMonths} months @ {interestRate}% p.a.
               </small>
             </div>
 
             <div className="mt-3 flex-grow-1">
-              <div className="d-flex justify-content-between py-2 border-bottom border-secondary">
+              <div className="d-flex justify-content-between gap-2 py-2 border-bottom border-secondary">
                 <span className="opacity-75">
                   {priceType === "onRoad"
                     ? `Est. On-Road (${selectedCity})`
                     : "Ex-Showroom Price"}
                 </span>
-                <span className="fw-semibold">{formatINR(vehiclePrice)}</span>
+                <span className="fw-semibold text-end text-nowrap">{formatINR(vehiclePrice)}</span>
               </div>
-              <div className="d-flex justify-content-between py-2 border-bottom border-secondary">
+              <div className="d-flex justify-content-between gap-2 py-2 border-bottom border-secondary">
                 <span className="opacity-75">Down Payment</span>
-                <span className="fw-semibold">- {formatINR(downPaymentAmount)}</span>
+                <span className="fw-semibold text-end text-nowrap">- {formatINR(downPaymentAmount)}</span>
               </div>
-              <div className="d-flex justify-content-between py-2 border-bottom border-secondary">
+              <div className="d-flex justify-content-between gap-2 py-2 border-bottom border-secondary">
                 <span className="opacity-75">Loan Amount (Principal)</span>
-                <span className="fw-semibold">{formatINR(loanPrincipal)}</span>
+                <span className="fw-semibold text-end text-nowrap">{formatINR(loanPrincipal)}</span>
               </div>
-              <div className="d-flex justify-content-between py-2 border-bottom border-secondary">
+              <div className="d-flex justify-content-between gap-2 py-2 border-bottom border-secondary">
                 <span className="opacity-75">Total Interest Payable</span>
-                <span className="fw-semibold text-warning">{formatINR(totalInterest)}</span>
+                <span className="fw-semibold text-warning text-end text-nowrap">{formatINR(totalInterest)}</span>
               </div>
-              <div className="d-flex justify-content-between py-2">
+              <div className="d-flex justify-content-between gap-2 py-2">
                 <span className="fw-bold">Total Loan Payable</span>
-                <span className="fw-bold">{formatINR(totalPayable)}</span>
+                <span className="fw-bold text-end text-nowrap">{formatINR(totalPayable)}</span>
               </div>
 
               <div className="mt-3">

@@ -1,41 +1,55 @@
-/* Add custom styling to adjust the position, overlay effect, etc. */
+.onroad-banner-wrap {
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  min-height: 440px;
+  overflow: visible;
+  z-index: 2;
+  padding: 0;
+}
 
-.banner-image {
-    height: 100vh; /* Full viewport height for the image */
-    object-fit: cover;
-  }
-  
+.overlay-text {
+  min-height: 440px;
+  background: linear-gradient(
+    180deg,
+    rgba(18, 18, 18, 0.52) 0%,
+    rgba(18, 18, 18, 0.72) 100%
+  );
+  padding: 2rem 1rem;
+  overflow: visible;
+}
+
+.search-box {
+  background-color: rgba(24, 25, 27, 0.86);
+  backdrop-filter: blur(8px);
+  padding: 2rem;
+  border-radius: 1.25rem;
+  width: 100%;
+  max-width: 620px;
+  position: relative;
+  z-index: 5;
+}
+
+.onroad-submit-btn {
+  min-height: 48px;
+  white-space: nowrap;
+}
+
+@media (max-width: 576px) {
+  .onroad-banner-wrap,
   .overlay-text {
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    background-color: rgba(0, 0, 0, 0.4); /* Semi-transparent overlay */
-    display: flex;
-    justify-content: left;
-    align-items: left;
+    min-height: 360px;
   }
-  
+
+  .overlay-text {
+    padding: 1.5rem 0.75rem;
+  }
+
   .search-box {
-    background-color: rgba(0, 0, 0, 0.7); /* Dark transparent box */
-    padding: 20px;
-    border-radius: 10px;
-    
+    padding: 1.25rem 1rem;
   }
-  
+
   .search-box h2 {
-    color: #fff;
+    font-size: 1.35rem;
   }
-  
-  .input-group .form-control {
-    height: 50px;
-    font-size: 18px;
-  }
-  
-  .input-group .btn {
-    font-size: 25px;
-    padding: 6px 15px;
-    margin-left:2px ;
-  }
-  
+}

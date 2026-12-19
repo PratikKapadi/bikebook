@@ -4,6 +4,7 @@ import { FaCalculator, FaExchangeAlt, FaSearch, FaStar } from "react-icons/fa";
 import { toast } from "react-toastify";
 import bikes from "../../database/bikes_data";
 import { bikeByBrand, brandList } from "../../models/bikes";
+import BikeBookSelect from "../Search/BikeBookSelect";
 import "./BannerBikeFinder.css";
 
 const BannerBikeFinder = () => {
@@ -35,7 +36,7 @@ const BannerBikeFinder = () => {
 			style={{ backgroundImage: 'url("/asset/images/bikes/HD_440X.webp")' }}
 		>
 			<div className="hero-overlay" />
-			<div className="hero-content d-flex flex-column justify-content-center align-items-center text-center px-3 py-5 gap-3">
+			<div className="hero-content d-flex flex-column justify-content-center align-items-center text-center px-2 px-sm-3 py-4 py-md-5 gap-3">
 				<span className="badge bg-danger rounded-5 px-3 py-2 text-uppercase">
 					India &amp; Global Two-Wheeler Hub
 				</span>
@@ -51,44 +52,34 @@ const BannerBikeFinder = () => {
 					className="col-12 col-md-9 col-lg-7 bg-dark bg-opacity-75 p-3 rounded-4 border border-secondary shadow"
 				>
 					<div className="row g-2 align-items-center">
-						<div className="col-12 col-sm-5">
-							<select
-								className="form-select rounded-5"
-								aria-label="Select Brand"
+						<div className="col-12 col-md-5">
+							<BikeBookSelect
+								options={brands}
 								value={bike.brand}
-								onChange={(e) =>
-									setBike({ brand: e.target.value, model: "" })
-								}
-							>
-								<option value="">Select Brand</option>
-								{brands.map((brand) => (
-									<option key={brand} value={brand}>
-										{brand}
-									</option>
-								))}
-							</select>
+								onChange={(brand) => setBike({ brand, model: "" })}
+								placeholder="Select Brand"
+								ariaLabel="Select Brand"
+								headerLabel="Brands"
+							/>
 						</div>
 
-						<div className="col-12 col-sm-4">
-							<select
-								className="form-select rounded-5"
-								aria-label="Select Model"
+						<div className="col-12 col-md-4">
+							<BikeBookSelect
+								options={brandByBikeObject.map((item) => ({
+									value: item.model,
+									label: item.model,
+									meta: item.price,
+								}))}
 								value={bike.model}
-								onChange={(e) =>
-									setBike({ ...bike, model: e.target.value })
-								}
+								onChange={(model) => setBike({ ...bike, model })}
+								placeholder="Select Model"
+								ariaLabel="Select Model"
+								headerLabel={bike.brand ? `${bike.brand} Models` : "Models"}
 								disabled={!bike.brand}
-							>
-								<option value="">Select Model</option>
-								{brandByBikeObject.map((item) => (
-									<option key={item.model} value={item.model}>
-										{item.model}
-									</option>
-								))}
-							</select>
+							/>
 						</div>
 
-						<div className="col-12 col-sm-3 d-grid">
+						<div className="col-12 col-md-3 d-grid">
 							<button
 								type="submit"
 								className="btn btn-danger rounded-5 fw-semibold"

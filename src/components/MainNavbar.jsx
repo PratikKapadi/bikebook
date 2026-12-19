@@ -4,18 +4,21 @@ import { Link } from "react-router-dom";
 const MainNavbar = () => {
   return (
     <nav
-      className="navbar navbar-expand-lg bg-body-tertiary pb-0"
+      className="navbar navbar-expand-lg bg-body-tertiary py-1 position-relative"
       data-bs-theme="dark"
+      style={{ zIndex: 1020 }}
     >
-      <ul className="navbar-nav ">
-        <li className="nav-item dropdown ms-3">
-          <p
-            className="dropdown-toggle nav-link text-secondary-emphasis"
-            data-bs-toggle="dropdown"
-            aria-expanded="false"
-          >
-            Bikes
-          </p>
+      <div className="container-fluid px-2 px-lg-3">
+        <ul className="navbar-nav flex-row flex-wrap align-items-center gap-1 gap-lg-2 w-100">
+          <li className="nav-item dropdown">
+            <button
+              type="button"
+              className="dropdown-toggle nav-link text-secondary-emphasis bg-transparent border-0 px-2 py-1"
+              data-bs-toggle="dropdown"
+              aria-expanded="false"
+            >
+              Bikes
+            </button>
           <ul className="dropdown-menu">
             <li>
               <Link className="dropdown-item" to="/bike/Hunter 350">
@@ -59,14 +62,15 @@ const MainNavbar = () => {
             </li>
           </ul>
         </li>
-        <li className="nav-item dropdown ms-3">
-          <p
-            className="dropdown-toggle nav-link text-secondary-emphasis"
+        <li className="nav-item dropdown">
+          <button
+            type="button"
+            className="dropdown-toggle nav-link text-secondary-emphasis bg-transparent border-0 px-2 py-1"
             data-bs-toggle="dropdown"
             aria-expanded="false"
           >
             Scooters
-          </p>
+          </button>
           <ul className="dropdown-menu">
             <li>
               <Link className="dropdown-item" to="/bike/Pleasure Plus">
@@ -115,14 +119,15 @@ const MainNavbar = () => {
             </li>
           </ul>
         </li>
-        <li className="nav-item dropdown ms-3">
-          <p
-            className="dropdown-toggle nav-link text-secondary-emphasis"
+        <li className="nav-item dropdown">
+          <button
+            type="button"
+            className="dropdown-toggle nav-link text-secondary-emphasis bg-transparent border-0 px-2 py-1"
             data-bs-toggle="dropdown"
             aria-expanded="false"
           >
             Electric Rides
-          </p>
+          </button>
           <ul className="dropdown-menu">
             <li>
               <h6 className="dropdown-header">Electric Bikes</h6>
@@ -180,14 +185,15 @@ const MainNavbar = () => {
             </li>
           </ul>
         </li>
-        <li className="nav-item dropdown ms-3">
-          <p
-            className="dropdown-toggle nav-link text-secondary-emphasis"
+        <li className="nav-item dropdown">
+          <button
+            type="button"
+            className="dropdown-toggle nav-link text-secondary-emphasis bg-transparent border-0 px-2 py-1"
             data-bs-toggle="dropdown"
             aria-expanded="false"
           >
             Bike Comparison
-          </p>
+          </button>
           <ul className="dropdown-menu">
             <li>
               <Link className="dropdown-item fw-semibold text-danger" to="/compare">
@@ -243,31 +249,32 @@ const MainNavbar = () => {
             </li>
           </ul>
         </li>
-        <li className="nav-item ms-3 ">
+        <li className="nav-item">
           <Link
-            className="text-secondary-emphasis nav-link"
+            className="text-secondary-emphasis nav-link px-2 py-1"
             to={"/brand"}
           >
             Brands
           </Link>
         </li>
-        <li className="nav-item ms-3 ">
+        <li className="nav-item">
           <Link
-            className="text-secondary-emphasis nav-link"
+            className="text-secondary-emphasis nav-link px-2 py-1"
             to={"/ourchoices"}
           >
             Our Choices
           </Link>
         </li>
-        <li className="nav-item ms-3 ">
+        <li className="nav-item">
           <Link
-            className="text-secondary-emphasis nav-link"
+            className="text-secondary-emphasis nav-link px-2 py-1"
             to={"/emi-calculator"}
           >
             EMI Calculator
           </Link>
         </li>
-      </ul>
+        </ul>
+      </div>
     </nav>
   );
 };

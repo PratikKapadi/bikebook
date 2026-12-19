@@ -41,10 +41,11 @@ const CarouselBike = () => {
 				},
 			},
 			{
-				breakpoint: 600,
+				breakpoint: 640,
 				settings: {
 					slidesToShow: 1,
 					slidesToScroll: 1,
+					arrows: false,
 				},
 			},
 		],
@@ -68,19 +69,15 @@ const CarouselBike = () => {
 								to={`/bike/${bike.model}`}
 								className="text-decoration-none d-block popular-global-card"
 							>
-								<div className="position-relative bg-white overflow-hidden">
-									<span
-										className="badge bg-danger position-absolute"
-										style={{ top: "10px", left: "10px", zIndex: 2 }}
-									>
-										{globalTag}
-									</span>
-									<span
-										className="badge bg-dark position-absolute"
-										style={{ top: "10px", right: "10px", zIndex: 2 }}
-									>
-										{bike.type}
-									</span>
+								<div className="bg-white overflow-hidden">
+									<div className="d-flex justify-content-between align-items-center flex-wrap gap-1 px-2 pt-2">
+										<span className="badge bg-danger text-truncate">
+											{globalTag}
+										</span>
+										<span className="badge bg-dark">
+											{bike.type}
+										</span>
+									</div>
 									<img
 										src={bike.imageURL}
 										alt={`${bike.brand} ${bike.model}`}

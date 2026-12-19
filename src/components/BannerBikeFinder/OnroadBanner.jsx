@@ -1,68 +1,90 @@
-
-import { FaSearch } from "react-icons/fa";
-import "./OnroadBanner.css";
-import bikes from "../../database/bikes_data";
+import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
+import { FaMapMarkerAlt, FaSearch } from "react-icons/fa";
+import { toast } from "react-toastify";
+import bikes from "../../database/bikes_data";
+import { locateBike } from "../../models/bikes";
+import BikeSearchAutocomplete from "../Search/BikeSearchAutocomplete";
+import "./OnroadBanner.css";
 
 const OnroadBanner = () => {
-  const navigate = useNavigate();
+	const [query, setQuery] = useState("");
+	const navigate = useNavigate();
 
-  const handlePrice = (e) => {
-    e.preventDefault();
+	const handlePrice = (e) => {
+		e.preventDefault();
+		const trimmed = query.trim();
+		if (!trimmed) {
+			toast.info("Please search and select a bike or scooter.", {
+				theme: "dark",
+			});
+			return;
+		}
 
-    // Get the value directly from the input field
-    const bikeModel = e.target.elements[0].value;
+		const exactMatch = locateBike(bikes, trimmed);
+		const partialMatch =
+			exactMatch ||
+			bikes.find((b) =>
+				`${b.brand} ${b.model}`.toLowerCase().includes(trimmed.toLowerCase())
+			);
 
-    // Only navigate if a model was selected
-    if (bikeModel) {
-      navigate(`/OnRoadPrice/${bikeModel}`);
-    }
-  };
+		if (partialMatch) {
+			navigate(`/OnRoadPrice/${encodeURIComponent(partialMatch.model)}`);
+			setQuery("");
+		} else {
+			toast.info(`No bike found matching "${trimmed}".`, { theme: "dark" });
+		}
+	};
 
-  return (
-    <div className="container-fluid rounded-3 position-relative mt-5">
-      {/* Background Image */}
-      <div className="row">
-        <div className="col-12 p-0">
-          <img
-            src="/asset/images/bikes/S1_Pro_X.webp"
-            alt="Bike Banner"
-            className="img-fluid w-100 banner-image"
-          />
-        </div>
-      </div>
-
-      {/* Overlay and Search Box */}
-      <div className="overlay-text d-flex justify-content-center align-items-center">
-        <div className="search-box text-center">
-          <h2 className="text-white mb-4">Get On-Road price in your city</h2>
-          <form className="input-group mb-3" onSubmit={handlePrice}>
-            <input
-              type="text"
-              className="form-control"
-              placeholder="Search Bikes or Scooters here"
-              aria-label="Search"
-              aria-describedby="basic-addon2"
-              list="bikes"
-            />
-            <datalist id="bikes">
-              {bikes.map((bike) => (
-                <option key={bike.model} value={bike.model} />
-              ))}
-            </datalist>
-
-            <div className="input-group-append">
-              <button className="btn btn-light" type="submit">
-                <i>
-                  <FaSearch />
-                </i>
-              </button>
-            </div>
-          </form>
-        </div>
-      </div>
-    </div>
-  );
+	return (
+		<div
+			className="container-fluid rounded-4 shadow-sm position-relative mt-5 onroad-banner-wrap"
+			style={{ backgroundImage: 'url("/asset/images/bikes/S1_Pro_X.webp")' }}
+		>
+			{/* Overlay and Search Box */}
+			<div className="overlay-text rounded-4 d-flex justify-content-center align-items-center">
+				<div className="search-box text-center border border-secondary shadow-lg">
+					<span className="badge bg-danger rounded-5 px-3 py-2 text-uppercase mb-3">
+						<FaMapMarkerAlt className="me-1" /> Real State &amp; City RTO Rates
+					</span>
+					<h2 className="text-white fw-bold mb-2">
+						Get On-Road Price in Your City
+					</h2>
+					<p className="text-light opacity-75 small mb-4">
+						Pick any motorcycle, scooter, or electric ride for exact ex-showroom, RTO tax, and insurance breakdown.
+					</p>
+					<form
+						className="d-flex flex-column flex-sm-row gap-2 align-items-stretch align-items-sm-center"
+						role="search"
+						onSubmit={handlePrice}
+					>
+						<div className="flex-grow-1">
+							<BikeSearchAutocomplete
+								bikes={bikes}
+								value={query}
+								onChange={setQuery}
+								onSelect={(bike) => {
+									navigate(`/OnRoadPrice/${encodeURIComponent(bike.model)}`);
+									setQuery("");
+								}}
+								placeholder="Search Bikes, Scooters or EVs..."
+								ariaLabel="Search bike for on-road price"
+								size="lg"
+								footerHint="Click to check city on-road price"
+							/>
+						</div>
+						<button
+							className="btn btn-danger rounded-5 px-4 py-2 fw-semibold flex-shrink-0 onroad-submit-btn"
+							type="submit"
+							aria-label="Check on-road price"
+						>
+							<FaSearch className="me-1" /> Check Price
+						</button>
+					</form>
+				</div>
+			</div>
+		</div>
+	);
 };
 
 export default OnroadBanner;

@@ -1,43 +1,74 @@
-import React from "react";
+import React, { useMemo, useState } from "react";
 import UserReviewCart from "./UserReviewCart";
+import indianReviewsByModel from "../../database/indian_reviews";
+
+const PAGE_SIZE = 6;
 
 const UserReviews = () => {
-	const reviews = [
-		{
-			name: "Alex Hales",
-			rating: 4.5,
-			comment:
-				"Amazing bike! The ride quality is smooth, and the engine performance is impressive.",
-		},
-		{
-			name: "Ben Stokes",
-			rating: 3.6,
-			comment:
-				"Great value for the money. The mileage is decent and very comfortable for long rides.",
-		},
-		{
-			name: "Sam Bilings",
-			rating: 5.0,
-			comment:
-				"Fantastic! The build quality is top-notch, and it handles really well in city traffic.",
-		},
-		{
-			name: "David Warner",
-			rating: 4.2,
-			comment:
-				"Very reliable bike. Perfect for both city commuting and long weekend rides.",
-		},
-	];
+	const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
+
+	const allReviews = useMemo(() => {
+		const entries = Object.entries(indianReviewsByModel);
+		const maxLen = Math.max(0, ...entries.map(([, list]) => list.length));
+		const interleaved = [];
+		for (let i = 0; i < maxLen; i++) {
+			for (const [model, list] of entries) {
+				if (list[i]) {
+					interleaved.push({ ...list[i], model });
+				}
+			}
+		}
+		return interleaved;
+	}, []);
+
+	const visibleReviews = allReviews.slice(0, visibleCount);
+	const remaining = allReviews.length - visibleCount;
+
 	return (
 		<div className="container my-5">
-			<h4 className="fw-bold mb-4">User Reviews</h4>
+			<div className="d-flex flex-wrap align-items-baseline justify-content-between gap-2 mb-4">
+				<h4 className="fw-bold mb-0">User Reviews</h4>
+				<small className="text-muted">
+					Showing {visibleReviews.length.toLocaleString("en-IN")} of{" "}
+					{allReviews.length.toLocaleString("en-IN")} rider reviews across India
+				</small>
+			</div>
 			<div className="row g-4">
-				{reviews.map((review, index) => (
-					<div className="col-12 col-md-6" key={index}>
+				{visibleReviews.map((review, index) => (
+					<div
+						className="col-12 col-md-6"
+						key={`${review.model}-${review.name}-${index}`}
+					>
 						<UserReviewCart review={review} />
 					</div>
 				))}
 			</div>
+			{allReviews.length > PAGE_SIZE && (
+				<div className="text-center mt-4 d-flex justify-content-center gap-2 flex-wrap">
+					{remaining > 0 && (
+						<button
+							type="button"
+							className="btn btn-danger rounded-5 px-4"
+							onClick={() =>
+								setVisibleCount((prev) =>
+									Math.min(prev + PAGE_SIZE, allReviews.length)
+								)
+							}
+						>
+							Load More Reviews ({remaining.toLocaleString("en-IN")} left)
+						</button>
+					)}
+					{visibleCount > PAGE_SIZE && (
+						<button
+							type="button"
+							className="btn btn-outline-secondary rounded-5 px-4"
+							onClick={() => setVisibleCount(PAGE_SIZE)}
+						>
+							Show Less
+						</button>
+					)}
+				</div>
+			)}
 		</div>
 	);
 };

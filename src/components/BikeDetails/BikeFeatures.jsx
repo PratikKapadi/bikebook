@@ -14,9 +14,11 @@ const BikeFeatures = ({ feature }) => {
 				<div className="row g-2">
 					{Object.entries(feature).map(([key, value]) => (
 						<div className="col-12 col-md-6" key={key}>
-							<div className="bg-white rounded-3 px-3 py-2 d-flex justify-content-between align-items-center shadow-sm">
-								<span className="text-muted">{formatFeatureLabel(key)}</span>
-								<span className="fw-semibold text-dark">{value}</span>
+							<div className="bg-white rounded-3 px-3 py-2 d-flex justify-content-between align-items-center gap-2 shadow-sm h-100">
+								<span className="text-muted small">{formatFeatureLabel(key)}</span>
+								<span className="fw-semibold text-dark text-end small" style={{ overflowWrap: "anywhere" }}>
+									{value}
+								</span>
 							</div>
 						</div>
 					))}

@@ -1,0 +1,403 @@
+/* BikeBook Custom Search & Dropdown Popup Styles */
+
+.bb-search-wrapper,
+.bb-select-wrapper {
+  position: relative;
+  width: 100%;
+}
+
+.bb-search-input-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+}
+
+.bb-search-leading-icon {
+  position: absolute;
+  left: 14px;
+  color: rgba(255, 255, 255, 0.6);
+  pointer-events: none;
+  font-size: 0.9rem;
+  z-index: 2;
+}
+
+.bb-search-input {
+  width: 100%;
+  background-color: rgba(33, 37, 41, 0.96);
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 50rem;
+  padding: 0.55rem 2.3rem 0.55rem 2.4rem;
+  font-size: 0.95rem;
+  line-height: 1.4;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+
+.bb-search-input--lg {
+  padding: 0.78rem 2.5rem 0.78rem 2.7rem;
+  font-size: 1rem;
+  background-color: rgba(24, 25, 27, 0.94);
+}
+
+.bb-search-input::placeholder {
+  color: rgba(255, 255, 255, 0.55);
+}
+
+.bb-search-input:focus {
+  outline: none;
+  border-color: #dc3545;
+  background-color: #1f2022;
+  box-shadow: 0 0 0 0.2rem rgba(220, 53, 69, 0.25);
+}
+
+/* Remove native browser search clear button since we render a matching custom one */
+.bb-search-input::-webkit-search-decoration,
+.bb-search-input::-webkit-search-cancel-button,
+.bb-search-input::-webkit-search-results-button,
+.bb-search-input::-webkit-search-results-decoration {
+  display: none;
+}
+
+.bb-search-clear-btn {
+  position: absolute;
+  right: 10px;
+  background: rgba(255, 255, 255, 0.12);
+  border: none;
+  color: rgba(255, 255, 255, 0.85);
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.72rem;
+  cursor: pointer;
+  padding: 0;
+  transition: background-color 0.15s ease, color 0.15s ease;
+  z-index: 2;
+}
+
+.bb-search-clear-btn:hover {
+  background: #dc3545;
+  color: #fff;
+}
+
+/* Shared Dark BikeBook Popup Panel */
+.bb-popup {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  right: 0;
+  background: #242526;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 16px;
+  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.52);
+  z-index: 1080;
+  overflow: hidden;
+  text-align: left;
+  animation: bbPopupSlide 0.16s ease-out;
+}
+
+.bb-popup--wide {
+  min-width: min(390px, calc(100vw - 24px));
+}
+
+@keyframes bbPopupSlide {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.bb-popup-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.55rem 0.9rem;
+  background: #1b1c1d;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  font-size: 0.74rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: rgba(255, 255, 255, 0.65);
+  font-weight: 600;
+}
+
+.bb-popup-list {
+  list-style: none;
+  margin: 0;
+  padding: 0.35rem;
+  max-height: 310px;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.25) transparent;
+}
+
+.bb-popup-list::-webkit-scrollbar {
+  width: 6px;
+}
+
+.bb-popup-list::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.22);
+  border-radius: 10px;
+}
+
+.bb-popup-list::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* Search Result Row */
+.bb-search-item {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.55rem 0.7rem;
+  border-radius: 12px;
+  cursor: pointer;
+  color: #fff;
+  transition: background-color 0.14s ease, border-color 0.14s ease;
+  border: 1px solid transparent;
+}
+
+.bb-search-item:hover,
+.bb-search-item.is-active {
+  background: #3a3936;
+  border-color: rgba(220, 53, 69, 0.45);
+}
+
+.bb-search-thumb {
+  width: 52px;
+  height: 38px;
+  border-radius: 9px;
+  background: #ffffff;
+  padding: 3px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  overflow: hidden;
+}
+
+.bb-search-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.bb-search-meta {
+  flex: 1;
+  min-width: 0;
+}
+
+.bb-search-title {
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: #fff;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.bb-search-sub {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-top: 0.12rem;
+  font-size: 0.75rem;
+  color: rgba(255, 255, 255, 0.68);
+}
+
+.bb-search-type-badge {
+  background: rgba(220, 53, 69, 0.2);
+  color: #ff8c97;
+  border: 1px solid rgba(220, 53, 69, 0.35);
+  border-radius: 50rem;
+  padding: 0.05rem 0.48rem;
+  font-size: 0.68rem;
+  font-weight: 600;
+}
+
+.bb-search-ev-badge {
+  background: rgba(25, 135, 84, 0.22);
+  color: #7ee2b8;
+  border: 1px solid rgba(25, 135, 84, 0.4);
+  border-radius: 50rem;
+  padding: 0.05rem 0.45rem;
+  font-size: 0.68rem;
+  font-weight: 600;
+}
+
+.bb-search-price {
+  color: #ffe700;
+  font-weight: 700;
+  font-size: 0.85rem;
+  white-space: nowrap;
+}
+
+.bb-search-arrow {
+  color: rgba(255, 255, 255, 0.35);
+  font-size: 0.72rem;
+  flex-shrink: 0;
+  transition: transform 0.15s ease, color 0.15s ease;
+}
+
+.bb-search-item:hover .bb-search-arrow,
+.bb-search-item.is-active .bb-search-arrow {
+  color: #dc3545;
+  transform: translateX(2px);
+}
+
+.bb-match-highlight {
+  background: rgba(220, 53, 69, 0.35);
+  color: #fff;
+  padding: 0 2px;
+  border-radius: 3px;
+}
+
+.bb-popup-empty {
+  padding: 1.25rem 1rem;
+  text-align: center;
+  color: rgba(255, 255, 255, 0.72);
+  font-size: 0.88rem;
+}
+
+.bb-popup-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.45rem 0.9rem;
+  background: #1b1c1d;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  font-size: 0.72rem;
+  color: rgba(255, 255, 255, 0.55);
+}
+
+/* Custom Select Trigger & Options (Hero Finder Dropdowns) */
+.bb-select-trigger {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  background-color: rgba(33, 37, 41, 0.96);
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 50rem;
+  padding: 0.52rem 1rem;
+  font-size: 0.95rem;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+
+.bb-select-trigger:hover:not(:disabled) {
+  border-color: rgba(255, 255, 255, 0.45);
+  background-color: #2c2d30;
+}
+
+.bb-select-trigger:focus,
+.bb-select-trigger.is-open {
+  outline: none;
+  border-color: #dc3545;
+  box-shadow: 0 0 0 0.2rem rgba(220, 53, 69, 0.25);
+}
+
+.bb-select-trigger:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.bb-select-placeholder {
+  color: rgba(255, 255, 255, 0.58);
+}
+
+.bb-select-label {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.bb-select-caret {
+  font-size: 0.75rem;
+  color: rgba(255, 255, 255, 0.65);
+  transition: transform 0.18s ease;
+  flex-shrink: 0;
+}
+
+.bb-select-trigger.is-open .bb-select-caret {
+  transform: rotate(180deg);
+  color: #dc3545;
+}
+
+.bb-select-filter-wrap {
+  padding: 0.5rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  background: #1b1c1d;
+}
+
+.bb-select-filter {
+  width: 100%;
+  background: #2c2d30;
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 50rem;
+  padding: 0.35rem 0.85rem;
+  font-size: 0.84rem;
+}
+
+.bb-select-filter::placeholder {
+  color: rgba(255, 255, 255, 0.48);
+}
+
+.bb-select-filter:focus {
+  outline: none;
+  border-color: #dc3545;
+}
+
+.bb-select-option {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.5rem 0.75rem;
+  border-radius: 10px;
+  color: rgba(255, 255, 255, 0.9);
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: background-color 0.14s ease, color 0.14s ease;
+}
+
+.bb-select-option:hover,
+.bb-select-option.is-active {
+  background: #3a3936;
+  color: #fff;
+}
+
+.bb-select-option.is-selected {
+  background: rgba(220, 53, 69, 0.22);
+  color: #fff;
+  font-weight: 600;
+}
+
+.bb-select-option-meta {
+  font-size: 0.76rem;
+  color: #ffe700;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+@media (max-width: 576px) {
+  .bb-popup--wide {
+    min-width: 100%;
+  }
+
+  .bb-search-price {
+    font-size: 0.78rem;
+  }
+}

@@ -45,8 +45,8 @@ const WishList = () => {
 			{seoTag}
 			<div className="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3 mb-4">
 				<div>
-					<h1 className="h2 fw-bold mb-1 d-flex align-items-center gap-2">
-						<FaHeart className="text-danger" />
+					<h1 className="h2 fw-bold mb-1 d-flex flex-wrap align-items-center gap-2">
+						<FaHeart className="text-danger flex-shrink-0" />
 						<span>My Wishlist</span>
 						<span className="badge bg-dark fs-6 rounded-5">
 							{wishlist.length} Saved

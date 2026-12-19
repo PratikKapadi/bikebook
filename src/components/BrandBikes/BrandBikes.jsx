@@ -62,8 +62,8 @@ const BrandBikes = () => {
 			/>
 			<div className="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3 mb-3">
 				<div>
-					<h1 className="h2 fw-bold mb-1 d-flex align-items-center gap-2">
-						<FaMotorcycle className="text-danger" />
+					<h1 className="h2 fw-bold mb-1 d-flex flex-wrap align-items-center gap-2">
+						<FaMotorcycle className="text-danger flex-shrink-0" />
 						<span>{brand ? `${brand} Two-Wheelers` : "All Brands Catalog"}</span>
 						<span className="badge bg-dark fs-6 rounded-5">
 							{filteredBikes.length} Models

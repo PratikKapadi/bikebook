@@ -11,7 +11,7 @@ const PrivacyPolicy = () => {
         canonicalPath="/privacy"
       />
       <div className="row justify-content-center">
-        <div className="col-lg-8">
+        <div className="col-12 col-lg-8">
           <h1 className="text-center mb-4">Privacy Policy</h1>
 
           <p>
@@ -19,25 +19,25 @@ const PrivacyPolicy = () => {
           </p>
 
           <h3>1. Information We Collect</h3>
-          <p>
+          <p className="mb-1">
             We may collect the following types of information:
-            <ul>
-              <li>Personal Identification Information (Name, Email Address, Phone Number, etc.)</li>
-              <li>Vehicle Preferences and Search History</li>
-              <li>Location Data</li>
-            </ul>
           </p>
+          <ul>
+            <li>Personal Identification Information (Name, Email Address, Phone Number, etc.)</li>
+            <li>Vehicle Preferences and Search History</li>
+            <li>Location Data</li>
+          </ul>
 
           <h3>2. How We Use Your Information</h3>
-          <p>
+          <p className="mb-1">
             We use the collected data to:
-            <ul>
-              <li>Provide personalized vehicle recommendations</li>
-              <li>Improve our website and services</li>
-              <li>Communicate with you regarding inquiries, promotions, and updates</li>
-              <li>Enhance user experience through location-based services</li>
-            </ul>
           </p>
+          <ul>
+            <li>Provide personalized vehicle recommendations</li>
+            <li>Improve our website and services</li>
+            <li>Communicate with you regarding inquiries, promotions, and updates</li>
+            <li>Enhance user experience through location-based services</li>
+          </ul>
 
           <h3>3. Data Protection</h3>
           <p>
@@ -55,14 +55,14 @@ const PrivacyPolicy = () => {
           </p>
 
           <h3>6. Your Rights</h3>
-          <p>
+          <p className="mb-1">
             You have the right to:
-            <ul>
-              <li>Access, modify, or delete your personal data</li>
-              <li>Withdraw consent for data processing</li>
-              <li>Request the transfer of your data</li>
-            </ul>
           </p>
+          <ul>
+            <li>Access, modify, or delete your personal data</li>
+            <li>Withdraw consent for data processing</li>
+            <li>Request the transfer of your data</li>
+          </ul>
 
           <h3>7. Changes to This Privacy Policy</h3>
           <p>
@@ -70,13 +70,13 @@ const PrivacyPolicy = () => {
           </p>
 
           <h3>8. Contact Us</h3>
-          <p>
+          <p className="mb-1">
             If you have any questions or concerns about our Privacy Policy, feel free to contact us at:
-            <ul>
-              <li>Email: privacy@bikebook.com</li>
-              <li>Phone: +1 234 567 890</li>
-            </ul>
           </p>
+          <ul>
+            <li>Email: privacy@bikebook.com</li>
+            <li>Phone: +1 234 567 890</li>
+          </ul>
         </div>
       </div>
     </div>

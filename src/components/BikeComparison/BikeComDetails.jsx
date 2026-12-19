@@ -74,8 +74,11 @@ const BikeComDetails = ({ bike1, bike2 }) => {
         {renderHeaderCard(bike2)}
       </div>
 
-      <div className="table-responsive mt-4 rounded-4 shadow-sm overflow-hidden">
-        <table className="table table-light table-striped table-hover mb-0 align-middle">
+      <div className="table-responsive mt-4 rounded-4 shadow-sm border">
+        <table
+          className="table table-light table-striped table-hover mb-0 align-middle"
+          style={{ minWidth: "540px" }}
+        >
           <thead className="table-dark">
             <tr>
               <th style={{ width: "30%" }}>Attribute</th>

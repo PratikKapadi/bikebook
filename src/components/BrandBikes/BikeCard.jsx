@@ -10,20 +10,16 @@ const BikeCard = ({ bike, badgeText, rating, onRemove }) => {
     <div className="card h-100 border-0 shadow-sm rounded-4 overflow-hidden bikebook-card">
       <Link
         to={`/bike/${encodedModel}`}
-        className="position-relative bg-white p-3 text-center d-block text-decoration-none overflow-hidden"
+        className="bg-white p-2 p-sm-3 text-center d-block text-decoration-none overflow-hidden"
       >
-        <span
-          className="badge bg-danger position-absolute"
-          style={{ top: "12px", left: "12px", zIndex: 2 }}
-        >
-          {badgeText || bike.type}
-        </span>
-        <span
-          className="badge bg-dark position-absolute"
-          style={{ top: "12px", right: "12px", zIndex: 2 }}
-        >
-          {badgeText ? bike.type : bike.year}
-        </span>
+        <div className="d-flex justify-content-between align-items-start flex-wrap gap-1 mb-2">
+          <span className="badge bg-danger text-wrap text-start">
+            {badgeText || bike.type}
+          </span>
+          <span className="badge bg-dark">
+            {badgeText ? bike.type : bike.year}
+          </span>
+        </div>
         <img
           src={bike.imageURL}
           className="img-fluid bikebook-card-img"
@@ -41,7 +37,7 @@ const BikeCard = ({ bike, badgeText, rating, onRemove }) => {
           </h5>
         </Link>
 
-        <div className="d-flex align-items-center justify-content-between mb-2">
+        <div className="d-flex align-items-center justify-content-between flex-wrap gap-1 mb-2">
           <span className="fw-bold fs-5 text-danger">
             {bike.price}
             <small className="text-muted fw-normal fs-6 ms-1">*Ex-showroom</small>

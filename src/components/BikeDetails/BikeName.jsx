@@ -32,13 +32,13 @@ const BikeName = ({ bike }) => {
   };
 
   return (
-    <div className="d-flex flex-column flex-md-row h-100 p-lg-3 gap-3 w-100">
-      <div className="text-center w-100 position-relative">
+    <div className="d-flex flex-column flex-md-row p-2 p-lg-3 gap-3 gap-md-4 w-100 align-items-center mt-2">
+      <div className="text-center w-100 position-relative bg-white rounded-4 border p-3 shadow-sm">
         <img
           src={bike.imageURL}
           alt={bike.model}
-          className="rounded-3 img-fluid"
-          style={{ height: "100%" }}
+          className="rounded-3 img-fluid w-100"
+          style={{ maxHeight: "360px", objectFit: "contain" }}
         />
         <button
           type="button"
@@ -74,17 +74,20 @@ const BikeName = ({ bike }) => {
         <h2>{bike.price}.00</h2>
         <p>*Ex-showroom price</p>
         <div className="d-flex flex-wrap gap-2">
-          <button className="btn btn-danger" onClick={handlePrice}>
+          <button
+            className="btn btn-danger rounded-5 px-4 flex-grow-1 flex-sm-grow-0"
+            onClick={handlePrice}
+          >
             Get on Road Price
           </button>
           <button
-            className="btn btn-outline-dark"
+            className="btn btn-outline-dark rounded-5 px-3 flex-grow-1 flex-sm-grow-0"
             onClick={() => navigate(`/emi-calculator/${bike.model}`)}
           >
             Calculate EMI
           </button>
           <button
-            className="btn btn-outline-secondary"
+            className="btn btn-outline-secondary rounded-5 px-3 flex-grow-1 flex-sm-grow-0"
             onClick={() =>
               navigate(
                 `/compare/${encodeURIComponent(bike.model)}/${encodeURIComponent(

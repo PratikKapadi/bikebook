@@ -1,6 +1,21 @@
 .carousel-container {
   position: relative;
-  padding: 16px 8px 28px;
+  padding: 16px 24px 32px;
+}
+
+.carousel-container .slick-prev {
+  left: -4px;
+  z-index: 2;
+}
+
+.carousel-container .slick-next {
+  right: -4px;
+  z-index: 2;
+}
+
+.carousel-container .slick-prev:before,
+.carousel-container .slick-next:before {
+  color: #343a40;
 }
 
 .image-slide {
@@ -40,4 +55,18 @@
 
 .slick-dots li.slick-active button:before {
   color: #dc3545;
+}
+
+@media (max-width: 640px) {
+  .carousel-container {
+    padding: 12px 0 28px;
+  }
+
+  .image-slide {
+    padding: 4px;
+  }
+
+  .carousel-image {
+    height: 170px;
+  }
 }

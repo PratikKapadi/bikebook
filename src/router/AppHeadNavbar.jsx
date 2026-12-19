@@ -8,6 +8,7 @@ import { locateBike } from "../models/bikes";
 import "../router/AppHeadNavbar.css";
 import MainNavbar from "../components/MainNavbar";
 import Footer from "../components/footer/Footer";
+import BikeSearchAutocomplete from "../components/Search/BikeSearchAutocomplete";
 
 const AppHeadNavbar = () => {
 	const [searchText, setSearchText] = useState("");
@@ -37,12 +38,14 @@ const AppHeadNavbar = () => {
 	return (
 		<>
 			<div>
-				<nav className="navbar navbar-expand-lg bg-dark" data-bs-theme="dark">
-					<div className="container-fluid">
-						<Link className="navbar-brand" to="/" id="l1">
-							<p className="navbar-brand m-auto fw-bold">
-								Bike<span className="text-danger">Book</span>
-							</p>
+				<nav
+					className="navbar navbar-expand-lg bg-dark position-relative"
+					data-bs-theme="dark"
+					style={{ zIndex: 1030 }}
+				>
+					<div className="container-fluid px-3 px-lg-4">
+						<Link className="navbar-brand fw-bold fs-4 mb-0 py-1" to="/" id="l1">
+							Bike<span className="text-danger">Book</span>
 						</Link>
 						<button
 							className="navbar-toggler"
@@ -59,30 +62,32 @@ const AppHeadNavbar = () => {
 							className="collapse navbar-collapse"
 							id="navbarSupportedContent"
 						>
-							<div className="mx-auto my-2 my-lg-0">
+							<div
+								className="mx-auto my-2 my-lg-0 w-100"
+								style={{ maxWidth: "460px" }}
+							>
 								<form
-									className="d-flex gap-2"
+									className="d-flex gap-2 align-items-center"
 									role="search"
 									onSubmit={handleHeaderSearch}
 								>
-									<input
-										className="form-control rounded-5 border-light"
-										type="search"
-										placeholder="Search Bikes, Scooters & EVs"
-										aria-label="Search"
-										list="header-bike-models"
-										value={searchText}
-										onChange={(e) => setSearchText(e.target.value)}
-									/>
-									<datalist id="header-bike-models">
-										{bikes.map((item) => (
-											<option key={item.model} value={item.model}>
-												{item.brand} {item.model}
-											</option>
-										))}
-									</datalist>
+									<div className="flex-grow-1">
+										<BikeSearchAutocomplete
+											bikes={bikes}
+											value={searchText}
+											onChange={setSearchText}
+											onSelect={(bike) => {
+												navigate(`/bike/${encodeURIComponent(bike.model)}`);
+												setSearchText("");
+											}}
+											placeholder="Search Bikes, Scooters & EVs"
+											ariaLabel="Search bikes, scooters, and electric vehicles"
+											widePopup
+											footerHint="Click to view specs & reviews"
+										/>
+									</div>
 									<button
-										className="btn btn-outline-light rounded-5"
+										className="btn btn-danger rounded-5 px-3 flex-shrink-0"
 										type="submit"
 										aria-label="Submit search"
 									>
@@ -90,7 +95,7 @@ const AppHeadNavbar = () => {
 									</button>
 								</form>
 							</div>
-							<ul className="navbar-nav ms-auto">
+							<ul className="navbar-nav ms-lg-auto flex-row flex-wrap gap-3 gap-lg-1 mt-2 mt-lg-0">
 								<li className="nav-item">
 									<Link className="nav-link d-flex align-items-center gap-1" to="/wishlist">
 										<FaHeart className="text-danger" />

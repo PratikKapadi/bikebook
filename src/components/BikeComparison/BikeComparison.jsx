@@ -129,7 +129,7 @@ const BikeComparison = () => {
           <div className="col-12 col-lg-5">
             <label className="form-label fw-bold">First Vehicle</label>
             <div className="row g-2">
-              <div className="col-5">
+              <div className="col-12 col-sm-5">
                 <select
                   className="form-select rounded-3"
                   aria-label="First Vehicle Brand"
@@ -143,7 +143,7 @@ const BikeComparison = () => {
                   ))}
                 </select>
               </div>
-              <div className="col-7">
+              <div className="col-12 col-sm-7">
                 <select
                   className="form-select rounded-3"
                   aria-label="First Vehicle Model"
@@ -174,7 +174,7 @@ const BikeComparison = () => {
           <div className="col-12 col-lg-5">
             <label className="form-label fw-bold">Second Vehicle</label>
             <div className="row g-2">
-              <div className="col-5">
+              <div className="col-12 col-sm-5">
                 <select
                   className="form-select rounded-3"
                   aria-label="Second Vehicle Brand"
@@ -188,7 +188,7 @@ const BikeComparison = () => {
                   ))}
                 </select>
               </div>
-              <div className="col-7">
+              <div className="col-12 col-sm-7">
                 <select
                   className="form-select rounded-3"
                   aria-label="Second Vehicle Model"

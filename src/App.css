@@ -37,6 +37,16 @@
   }
 }
 
+html,
+body {
+  overflow-x: clip;
+  max-width: 100%;
+}
+
+img {
+  max-width: 100%;
+}
+
 .bikebook-card {
   transition: transform 0.25s ease, box-shadow 0.25s ease;
 }
@@ -49,5 +59,33 @@
 .bikebook-card-img {
   height: 195px;
   object-fit: contain;
+}
+
+.bikebook-toast {
+  background: #242526 !important;
+  color: #fff !important;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-left: 4px solid #dc3545 !important;
+  border-radius: 14px !important;
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.45) !important;
+  font-size: 0.92rem;
+}
+
+.Toastify__progress-bar--dark {
+  background: #dc3545 !important;
+}
+
+@media (max-width: 576px) {
+  .bikebook-card-img {
+    height: 165px;
+  }
+
+  .Toastify__toast-container {
+    width: calc(100vw - 24px) !important;
+    left: 12px !important;
+    right: 12px !important;
+    top: 12px !important;
+    padding: 0 !important;
+  }
 }
 

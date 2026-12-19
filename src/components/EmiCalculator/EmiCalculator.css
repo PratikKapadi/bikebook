@@ -13,10 +13,26 @@
 }
 
 .emi-tenure-btn {
-  min-width: 64px;
+  min-width: 56px;
 }
 
 .emi-bike-preview {
   max-height: 180px;
   object-fit: contain;
+}
+
+@media (max-width: 576px) {
+  .emi-tenure-btn {
+    min-width: 48px;
+    padding-left: 0.45rem;
+    padding-right: 0.45rem;
+  }
+
+  .emi-amount {
+    font-size: 1.85rem;
+  }
+
+  .emi-bike-preview {
+    max-height: 150px;
+  }
 }

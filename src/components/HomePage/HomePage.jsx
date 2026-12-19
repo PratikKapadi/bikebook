@@ -66,11 +66,11 @@ const HomePage = () => {
 					<div className="col-6 col-lg-3" key={title}>
 						<Link
 							to={to}
-							className="card border-0 shadow-sm rounded-4 p-3 text-decoration-none h-100"
+							className="card border-0 shadow-sm rounded-4 p-2 p-sm-3 text-decoration-none h-100"
 							style={{ backgroundColor: "#4a4946", color: "#fff" }}
 						>
-							<div className="d-flex align-items-center gap-3">
-								<div className="bg-danger rounded-3 p-2 d-flex align-items-center justify-content-center">
+							<div className="d-flex flex-column flex-sm-row align-items-center text-center text-sm-start gap-2 gap-sm-3">
+								<div className="bg-danger rounded-3 p-2 d-flex align-items-center justify-content-center flex-shrink-0">
 									<Icon size={20} color="#fff" />
 								</div>
 								<div>

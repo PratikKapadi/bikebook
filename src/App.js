@@ -66,7 +66,16 @@ function App() {
         value={{ wishlist, addToWishlist, removeFromWishlist, clearWishlist }}
       >
         <AppRouter />
-        <ToastContainer />
+        <ToastContainer
+          position="top-right"
+          autoClose={3000}
+          hideProgressBar={false}
+          newestOnTop
+          closeOnClick
+          pauseOnHover
+          theme="dark"
+          toastClassName="bikebook-toast"
+        />
       </WishlistContext.Provider>
     </div>
   );

@@ -1,3 +1,5 @@
+import indianReviewsByModel from "./indian_reviews";
+
 const bikes = [
     {
         model: "Hunter 350",
@@ -3866,4 +3868,14 @@ const bikes = [
     }
 ];
 
-export default bikes;
+const bikesWithReviews = bikes.map((bike) => ({
+    ...bike,
+    customer_review: {
+        reviews: [
+            ...(bike.customer_review?.reviews || []),
+            ...(indianReviewsByModel[bike.model] || []),
+        ],
+    },
+}));
+
+export default bikesWithReviews;

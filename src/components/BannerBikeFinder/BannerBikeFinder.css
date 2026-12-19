@@ -2,14 +2,16 @@
   background-size: cover;
   background-repeat: no-repeat;
   background-position: center;
-  min-height: 78vh;
+  min-height: 70vh;
   position: relative;
-  overflow: hidden;
+  overflow: visible;
+  z-index: 3;
 }
 
 .hero-overlay {
   position: absolute;
   inset: 0;
+  border-radius: inherit;
   background: linear-gradient(
     180deg,
     rgba(18, 18, 18, 0.72) 0%,
@@ -20,6 +22,29 @@
 
 .hero-content {
   position: relative;
-  z-index: 1;
-  min-height: 78vh;
+  z-index: 2;
+  min-height: 70vh;
+}
+
+@media (max-width: 767.98px) {
+  #bg,
+  .hero-content {
+    min-height: 56vh;
+  }
+
+  .hero-content h1 {
+    font-size: 1.9rem;
+    line-height: 1.2;
+  }
+}
+
+@media (max-width: 480px) {
+  #bg,
+  .hero-content {
+    min-height: auto;
+  }
+
+  .hero-content h1 {
+    font-size: 1.6rem;
+  }
 }
