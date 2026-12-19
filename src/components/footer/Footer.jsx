@@ -34,7 +34,7 @@ const Footer = () => {
 
         {/* Copyright Section */}
         <div className="small d-flex flex-wrap justify-content-center align-items-center gap-2">
-          <span>Copyright &copy; 2024 All rights reserved</span>
+          <span>Copyright &copy; 2027 All rights reserved</span>
           <span className="d-none d-sm-inline">|</span>
           <Link to='/visitor-agreement' className="text-light">Visitor Agreement</Link>
           <span>&amp;</span>
